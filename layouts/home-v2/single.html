@@ -1,0 +1,5 @@
+{{- /* /home-v2/ : alternative homepage design for comparison with "/". Sections live in partials/home-v2/. */ -}}
+{{ define "head" }}{{ partial "home/head.html" . }}{{ end }}
+{{ define "main" }}
+{{ partial "home-v2/sections.html" . }}
+{{ end }}

@@ -1,0 +1,27 @@
+{{- /* Same four questions/answers as the FAQPage JSON-LD in partials/home/head.html (keep them in sync). */ -}}
+<section class="v2-section" aria-labelledby="v2-faq-title">
+  <div class="container v2-faq">
+    <div class="v2-faq-main">
+      <p class="v2-eyebrow">Good to know</p>
+      <h2 id="v2-faq-title" class="v2-h2">Questions, answered</h2>
+      <div class="v2-acc">
+        {{- $faq := slice
+          (slice "What is the difference between a prosthetist and an orthotist?" "A prosthetist designs and fits prostheses, which are artificial limbs that replace a missing arm, leg, hand, or foot. An orthotist designs and fits orthoses, which are braces that support, align, and protect the body.")
+          (slice "Do I need a prescription to see a prosthetist or orthotist?" "Not to book a consultation. You will need a prescription from your doctor to receive a device, and we can help you get one.")
+          (slice "Are consultations free?" "Yes. All consultations at Bionic are free.")
+          (slice "Can a prosthetist or orthotist visit me at home?" "Yes. If you can't get to a clinic, a Bionic specialist can see you at home, in a nursing facility, or in an assisted living facility at no charge.") -}}
+        {{- range $i, $q := $faq }}
+        <details{{ if eq $i 0 }} open{{ end }}><summary>{{ index $q 0 }}</summary><p>{{ index $q 1 }}</p></details>
+        {{- end }}
+      </div>
+      <a class="v2-more v2-faq-all" href="{{ "/faqs/" | relURL }}">See all FAQs {{ partial "heroes/parts/icon.html" "arrow" }}</a>
+    </div>
+    <aside class="v2-call" aria-label="Call us">
+      <span class="v2-call-ico" aria-hidden="true">{{ partial "heroes/parts/icon.html" "phone" }}</span>
+      <h3>Still have a question? Call us.</h3>
+      <p>New patients, press option 1. We're happy to help you book.</p>
+      <a class="v2-call-phone" href="tel:{{ partial "tel.html" .phone }}">{{ .phone }}</a>
+      <a class="btn btn-primary" href="{{ "/contact/" | relURL }}">Request a Consultation</a>
+    </aside>
+  </div>
+</section>

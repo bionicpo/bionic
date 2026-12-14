@@ -1,0 +1,40 @@
+<section class="v4-open" aria-labelledby="v4-title">
+  <span class="v4-orb v4-orb-a" aria-hidden="true"></span><span class="v4-ring" aria-hidden="true"></span>
+  <div class="container v4-open-in">
+    <p class="v4-kicker">Bionic Prosthetics &amp; Orthotics</p>
+    <h1 id="v4-title" class="v4-mega">
+      {{- $words := slice "Every" "step" "forward" "starts" "here." -}}
+      {{- range $i, $w := $words }}<span class="v4-w{{ if eq $w "forward" }} v4-mark{{ end }}" style="--i:{{ $i }}"><span>{{ $w }}</span></span> {{ end }}
+    </h1>
+    <p class="v4-open-line">Custom limbs and braces from certified clinicians who stay with you. <strong>Free consultation, no prescription needed.</strong></p>
+    <div class="v4-picks">
+      <a class="v4-pill v4-pill-solid" href="#for-me" data-pick>I'm looking for care for myself <span aria-hidden="true">{{ partial "icon.html" "arrow-right" }}</span></a>
+      <a class="v4-pill v4-pill-line" href="#for-child" data-pick>I'm looking for care for my child <span aria-hidden="true">{{ partial "icon.html" "arrow-right" }}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="v4-fors" aria-label="Care for you or your child">
+  <div class="container v4-fors-grid">
+    <article class="v4-for v4-rv" id="for-me" tabindex="-1">
+      <p class="v4-eyebrow">For you</p>
+      <h2>Care that fits your life, not just your device.</h2>
+      <p>Whether you live with limb loss or limb difference, or need a brace after an injury, surgery, stroke or a spinal condition, a certified clinician will walk through your options with you.</p>
+      <ul class="v4-links">
+        <li><a href="{{ "/prosthetics/" | relURL }}">Prosthetics {{ partial "icon.html" "arrow-right" }}</a></li>
+        <li><a href="{{ "/orthotics/" | relURL }}">Orthotics {{ partial "icon.html" "arrow-right" }}</a></li>
+      </ul>
+      <a class="btn btn-primary btn-lg" href="{{ .book }}">Request a Consultation</a>
+    </article>
+    <article class="v4-for v4-for-navy v4-rv" id="for-child" tabindex="-1" style="--d:120ms">
+      <p class="v4-eyebrow">For your child</p>
+      <h2>Kids grow fast and play hard. Their care keeps up.</h2>
+      <p>We fit devices that move with your child, then adjust and replace them as they grow, with the whole family in the room.</p>
+      <ul class="v4-links">
+        <li><a href="{{ "/prosthetics/pediatric/" | relURL }}">Pediatric prosthetics {{ partial "icon.html" "arrow-right" }}</a></li>
+        <li><a href="{{ "/cranial-spinal/" | relURL }}">Cranial &amp; spinal orthotics {{ partial "icon.html" "arrow-right" }}</a></li>
+      </ul>
+      <a class="btn btn-primary btn-lg" href="{{ .book }}">Request a Consultation</a>
+    </article>
+  </div>
+</section>

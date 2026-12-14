@@ -1,0 +1,23 @@
+<section class="v2-hero" aria-labelledby="v2-hero-title">
+  <div class="v2-hero-photo">
+    {{ partial "home/pic.html" (dict "src" "images/home-hero/pink" "alt" "Smiling woman in a pink T-shirt leaning on a red car, wearing a prosthetic leg" "w" 1000 "eager" true) }}
+  </div>
+  <div class="container v2-hero-inner">
+    <p class="v2-eyebrow">Prosthetics &amp; orthotics, close to home</p>
+    <h1 id="v2-hero-title">Get back to <em>your</em> life.</h1>
+    <p class="v2-hero-lead">Custom limbs and braces from certified clinicians who stay with you long after the fitting. <strong>Free consultation, no prescription needed.</strong></p>
+    <div class="v2-hero-actions">
+      <a class="btn btn-primary btn-lg" href="{{ .book }}">Request a Consultation</a>
+      <form class="v2-zip" action="{{ "/locations/" | relURL }}" method="get" role="search">
+        <label for="v2-zip" class="visually-hidden">Find a clinic by ZIP code</label>
+        <input id="v2-zip" name="q" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code" required title="Five-digit ZIP code">
+        <button type="submit">Find a clinic</button>
+      </form>
+    </div>
+    <ul class="v2-trust">
+      <li>{{ partial "heroes/parts/icon.html" "shield" }}Certified clinicians</li>
+      <li>{{ partial "heroes/parts/icon.html" "award" }}Since {{ .founded }}</li>
+      <li>{{ partial "heroes/parts/icon.html" "pin" }}{{ .states }} states</li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+<section class="v4-voices" aria-labelledby="v4-voices-title">
+  <div class="container v4-voices-head v4-rv">
+    <div>
+      <p class="v4-eyebrow v4-eyebrow-light">Patient stories</p>
+      <h2 id="v4-voices-title" class="v4-h2">In their words.</h2>
+    </div>
+  </div>
+  <div class="v4-strip-wrap">
+    <div class="v4-arrows">
+      <button type="button" data-dir="-1" aria-label="Previous stories">{{ partial "icon.html" "arrow-right" }}</button>
+      <button type="button" data-dir="1" aria-label="Next stories">{{ partial "icon.html" "arrow-right" }}</button>
+    </div>
+    {{- /* Clean photo crops only (static/images/home-v4/). */ -}}
+    <div class="v4-strip" role="region" aria-label="Patient stories. Swipe or use the arrow buttons." tabindex="0">
+      {{- $c := slice
+        (dict "img" "images/home-v4/peter" "alt" "Peter Morrison riding a horse over a jump in an outdoor arena" "q" "Today, I can do everything I did before the accident and then some." "n" "Peter Morrison" "t" "Below-knee prosthesis · Merrillville, IN" "u" "/post/success-story-peter/" "pos" "40% 30%")
+        (dict "img" "images/home-v4/rey" "alt" "Reynaldo Morales seated in the clinic while a clinician adjusts his prosthetic leg" "q" "Bionic is by far the best experience I've had thus far." "n" "Reynaldo “Rey” Morales" "t" "Above-knee prosthesis · Merrillville, IN" "u" "/post/success-story-rey/" "pos" "30% 30%")
+        (dict "img" "images/home-v4/jada" "alt" "Jada, a smiling young girl in a light-blue dress, standing on a wooden deck outdoors" "q" "Sometimes progress doesn’t arrive loudly. It shows up quietly, in steadier steps." "n" "Jada" "t" "Pediatric AFO · Joliet, IL" "u" "/post/jada-s-pediatric-afo-success-story/" "pos" "50% 25%") -}}
+      {{- range $i, $x := $c }}
+      <article class="v4-card">
+        {{ partial "home-v4/img.html" (dict "src" .img "alt" .alt "w" 800) }}
+        <div class="v4-card-text" style="--pos:{{ .pos }}">
+          <span class="v4-q" aria-hidden="true">“</span>
+          <blockquote><p>{{ .q }}</p></blockquote>
+          <p class="v4-card-who"><strong>{{ .n }}</strong><span>{{ .t }}</span></p>
+          <a class="v4-card-link" href="{{ .u | relURL }}">Read the story<span class="visually-hidden"> of {{ .n }}</span> {{ partial "icon.html" "arrow-right" }}</a>
+        </div>
+      </article>
+      {{- end }}
+      <article class="v4-card v4-card-more">
+        <span class="v4-ring v4-ring-s" aria-hidden="true"></span>
+        <h3>More stories from people like you.</h3>
+        <a class="btn btn-primary btn-lg" href="{{ "/success-stories/" | relURL }}">Read them all</a>
+      </article>
+    </div>
+  </div>
+</section>

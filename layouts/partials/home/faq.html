@@ -1,7 +1,7 @@
 {{- /* FAQ (same four questions as before; the FAQPage JSON-LD for them is emitted by home/head.html) + closing CTA. Copy lives in content/_index.md under home.faq / home.cta. */ -}}
 {{- $f := .page.Params.home.faq -}}
 {{- $c := .page.Params.home.cta -}}
-<section class="hn-sec" aria-labelledby="hn-faq-title">
+<section class="hn-sec hn-ice" aria-labelledby="hn-faq-title">
   <div class="hn-wrap hn-faq">
     <header class="hn-head hn-rv">
       <p class="hn-eyebrow">{{ $f.eyebrow }}</p>
@@ -21,6 +21,6 @@
     <h2 id="hn-cta-title">{{ $c.title }}</h2>
     <p>{{ $c.text }}</p>
     <a class="hn-cta-phone" href="tel:{{ .tel }}">{{ partial "icon.html" "phone" }}<span>{{ .phone }}</span></a>
-    <a class="hn-btn hn-btn-gold hn-btn-lg" href="{{ .book }}">{{ $c.button }}</a>
+    <a class="hn-btn hn-btn-green hn-btn-lg" href="{{ .book }}">{{ $c.button }}</a>
   </div>
 </section>

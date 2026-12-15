@@ -1,0 +1,33 @@
+{{- /* About Bionic: real text from the old homepage (content/_index.md: about, home.about). Nothing invented. Long paragraphs sit behind a "Read more" toggle (no-JS: always shown). */ -}}
+{{- $a := .page.Params.about -}}{{- $h := .page.Params.home.about -}}
+<section class="hn-sec hn-ice hn-about" aria-labelledby="hn-about-title">
+  <div class="hn-wrap hn-about-grid">
+    <div class="hn-about-media hn-rv">
+      {{ partial "home/img.html" (dict "src" (strings.TrimSuffix (path.Ext $a.image) (strings.TrimPrefix "/" $a.image)) "alt" $a.image_alt "w" 900) }}
+      <span class="hn-badge hn-badge-tr"><span class="hn-badge-ico">{{ partial "home/svg.html" "shield" }}</span>{{ $h.badge_abc }}</span>
+      <span class="hn-badge hn-badge-bl"><span class="hn-badge-ico">{{ partial "home/svg.html" "heart" }}</span>{{ $h.badge_since }}</span>
+    </div>
+    <div class="hn-about-copy hn-rv">
+      <p class="hn-eyebrow">{{ $h.eyebrow }}</p>
+      <h2 id="hn-about-title">{{ $a.title }}</h2>
+      <p class="hn-lead-p">{{ $h.intro }}</p>
+      <ul class="hn-tiles">
+        {{- range $h.tiles }}
+        <li class="hn-tile"><span class="hn-tile-ico">{{ partial "home/svg.html" .icon }}</span><strong>{{ .title }}</strong><span>{{ .text }}</span></li>
+        {{- end }}
+      </ul>
+      <p class="hn-serves-label">{{ $h.serves_label }}</p>
+      <ul class="hn-serves">
+        {{- range $h.serves }}<li><span class="hn-tick">{{ partial "home/svg.html" "check" }}</span>{{ . }}</li>{{ end }}
+      </ul>
+      <div class="hn-about-cta">
+        <a class="hn-btn hn-btn-secondary" href="{{ $.book }}">{{ $h.cta_text }}</a>
+        <a class="hn-link hn-team-link" href="{{ $a.cta_link | relURL }}">{{ $h.team_text }} {{ partial "icon.html" "arrow-right" }}</a>
+        <button type="button" class="hn-more-btn" aria-expanded="false" aria-controls="hn-about-more" data-more="{{ $h.more_label }}" data-less="{{ $h.less_label }}" hidden>{{ $h.more_label }}</button>
+      </div>
+      <div class="hn-more" id="hn-about-more"><div class="hn-more-in">
+        {{- range $h.more }}<p>{{ . }}</p>{{ end }}
+      </div></div>
+    </div>
+  </div>
+</section>

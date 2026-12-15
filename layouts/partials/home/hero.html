@@ -13,13 +13,25 @@
     <h1 id="hn-h1">{{ $h.headline }}</h1>
     <p class="hn-hero-sub">{{ $h.sub }}</p>
     <div class="hn-hero-actions">
-      <a class="hn-btn hn-btn-gold hn-btn-lg" href="{{ .book }}">{{ $h.cta_label }}</a>
-      <form class="hn-zip" action="{{ "/locations/" | relURL }}" method="get" role="search">
-        <label for="hn-zip-hero" class="visually-hidden">Find a clinic by ZIP code</label>
-        <span class="hn-ico" aria-hidden="true">{{ partial "icon.html" "pin" }}</span>
-        <input id="hn-zip-hero" name="q" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code" required title="Five-digit ZIP code">
-        <button type="submit">{{ $h.zip_label }}</button>
-      </form>
+      <a class="hn-btn hn-btn-green hn-btn-lg" href="{{ .book }}">{{ $h.cta_label }}</a>
+      {{- /* Same live search as the header dropdown: .clinic-qs / .clinic-qs-input / .clinic-qs-results are driven by js/clinic-search.js; the panel behaviour (states, button, outside click) is in the page script. */}}
+      <div class="hn-zipbox clinic-qs" data-zipbox>
+        <form class="hn-zip" action="{{ "/locations/" | relURL }}" method="get" role="search" novalidate>
+          <label for="hn-zip-hero" class="visually-hidden">{{ $h.zip_placeholder }}</label>
+          <span class="hn-ico" aria-hidden="true">{{ partial "icon.html" "pin" }}</span>
+          <input id="hn-zip-hero" class="clinic-qs-input" name="q" type="text" autocomplete="off" placeholder="{{ $h.zip_placeholder }}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hn-zip-results">
+          <button type="submit">{{ $h.zip_label }}</button>
+        </form>
+        <div class="hn-zip-panel" hidden>
+          <div class="hn-zip-states">
+            <p class="hn-zip-title">{{ $h.zip_states_title }}</p>
+            <ul class="hn-zip-grid">{{ range .loc.states }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>
+          </div>
+          <ul class="clinic-qs-results" id="hn-zip-results" role="listbox" aria-label="Clinics" hidden></ul>
+          <a class="hn-zip-all" href="{{ "/locations/" | relURL }}">{{ $h.zip_all }} {{ partial "icon.html" "arrow-right" }}</a>
+        </div>
+        <p class="visually-hidden" role="status" aria-live="polite" data-zip-live></p>
+      </div>
     </div>
   </div>
 </section>

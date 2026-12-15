@@ -1,0 +1,32 @@
+{{- /* WHERE WE FOCUS: tabs. Text is the legacy services block of content/_index.md; photos are existing site images. Without JS all three panels are stacked. */ -}}
+{{- $f := .page.Params.home.focus -}}{{- $sv := .page.Params.services -}}
+<section class="hn-sec hn-ice hn-focus-sec" aria-labelledby="hn-focus-title">
+  <div class="hn-wrap">
+    <header class="hn-head hn-head-c hn-rv">
+      <p class="hn-eyebrow">{{ $f.eyebrow }}</p>
+      <h2 id="hn-focus-title">{{ $f.title }}</h2>
+      <p class="hn-intro">{{ $f.intro }}</p>
+    </header>
+    <div class="hn-tabs hn-rv" data-tabs>
+      <div class="hn-tablist" role="tablist" aria-label="{{ $f.title }}" hidden>
+        {{- range $i, $it := $sv.items }}
+        <button type="button" role="tab" id="hn-tab-{{ $i }}" aria-controls="hn-panel-{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $i 0 }}0{{ else }}-1{{ end }}">{{ $it.title }}</button>
+        {{- end }}
+      </div>
+      {{- range $i, $it := $sv.items }}
+      {{- $t := index $f.tabs $i }}
+      <article class="hn-panel" id="hn-panel-{{ $i }}" role="tabpanel" aria-labelledby="hn-tab-{{ $i }}" tabindex="0">
+        <div class="hn-panel-photo" style="--pos:{{ $t.pos }}">{{ partial "home/img.html" (dict "src" $t.image "alt" $t.alt "w" 800) }}</div>
+        <div class="hn-panel-body">
+          <h3 class="hn-panel-h">{{ $it.title }}</h3>
+          <p class="hn-panel-intro">{{ $it.description }}</p>
+          <p class="hn-focus-lead">{{ $it.lead }}</p>
+          <ul class="hn-checks">{{ range $it.bullets }}<li><span class="hn-tick">{{ partial "home/svg.html" "check" }}</span>{{ . }}</li>{{ end }}</ul>
+          <p class="hn-focus-close">{{ $it.closing }}</p>
+          <a class="hn-btn hn-btn-secondary" href="{{ $t.link | relURL }}">{{ $f.learn_more }}<span class="visually-hidden"> about {{ $it.title }}</span></a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>

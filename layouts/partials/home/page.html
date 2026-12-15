@@ -9,7 +9,10 @@
 
 {{ partial "home/hero.html" $d }}
 {{ partial "home/stats.html" $d }}
+{{ partial "home/about.html" $d }}
 {{ partial "home/care.html" $d }}
+{{ partial "home/focus.html" $d }}
+{{ partial "home/tech.html" $d }}
 {{ partial "home/stories.html" $d }}
 {{ partial "home/steps.html" $d }}
 {{ partial "home/find.html" $d }}
@@ -18,7 +21,7 @@
 
 <nav class="hn-bar" aria-label="Quick actions">
   <a class="hn-btn hn-btn-line" href="tel:{{ $tel }}">{{ partial "icon.html" "phone" }} Call</a>
-  <a class="hn-btn hn-btn-gold" href="{{ $book }}">Request a Consultation</a>
+  <a class="hn-btn hn-btn-green" href="{{ $book }}">Request a Consultation</a>
 </nav>
 
 {{ $cm := partial "asset.html" "js/clinic-map.js" }}
@@ -28,6 +31,53 @@
 (function(){
   var d=document,root=d.documentElement,q=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
   var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Hero ZIP box: panel around the shared clinic search (js/clinic-search.js fills .clinic-qs-results) */
+  q("[data-zipbox]").forEach(function(box){
+    var input=box.querySelector(".clinic-qs-input"),panel=box.querySelector(".hn-zip-panel"),list=box.querySelector(".clinic-qs-results"),
+        states=box.querySelector(".hn-zip-states"),form=box.querySelector("form"),live=box.querySelector("[data-zip-live]"),
+        none={{ .Params.home.hero.zip_none }};
+    function open(){panel.hidden=false;input.setAttribute("aria-expanded","true");sync()}
+    function close(){panel.hidden=true;input.setAttribute("aria-expanded","false")}
+    function sync(){var has=input.value.trim()!=="";states.hidden=has;list.hidden=!has||!list.children.length}
+    function first(){return list.querySelector("li[data-url]")}
+    new MutationObserver(function(){
+      var e=list.querySelector(".clinic-qs-empty");if(e&&e.textContent!==none)e.textContent=none;
+      var n=list.querySelectorAll("li[data-url]").length;live.textContent=input.value.trim()?(n?n+(n===1?" clinic found":" clinics found"):none):"";
+    }).observe(list,{childList:true});
+    input.addEventListener("focus",open);
+    input.addEventListener("click",open);
+    input.addEventListener("input",function(){open()});
+    input.addEventListener("keydown",function(e){if(e.key==="Escape"){close()}else if(e.key==="ArrowDown"&&panel.hidden)open()});
+    d.addEventListener("click",function(e){if(!box.contains(e.target))close()});
+    d.addEventListener("focusin",function(e){if(!box.contains(e.target))close()});
+    form.addEventListener("submit",function(e){
+      e.preventDefault();var v=input.value.trim();if(!v){input.focus();open();return}
+      open();input.dispatchEvent(new Event("input",{bubbles:true}));
+      var tries=0;(function wait(){var f=first();
+        if(f){location.href=f.getAttribute("data-url")}
+        else if(list.querySelector(".clinic-qs-empty")){list.hidden=false}
+        else if(tries++<20){setTimeout(wait,100)}})();
+    });
+  });
+  /* Where we focus: accessible tabs (without JS the three panels are simply stacked) */
+  q("[data-tabs]").forEach(function(w){
+    var list=w.querySelector("[role=tablist]"),tabs=q("[role=tab]",w),panels=q("[role=tabpanel]",w);
+    list.hidden=false;w.classList.add("is-tabbed");
+    function show(k,focus){tabs.forEach(function(t,j){var on=j===k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;
+      var p=panels[j];if(on){p.hidden=false;void p.offsetWidth;p.classList.add("is-on")}else{p.classList.remove("is-on");p.hidden=true}});
+      if(focus)tabs[k].focus()}
+    panels.forEach(function(p,j){p.hidden=j!==0;if(j===0)p.classList.add("is-on")});
+    tabs.forEach(function(t,k){t.addEventListener("click",function(){show(k)});
+      t.addEventListener("keydown",function(e){var n=k;
+        if(e.key==="ArrowRight")n=(k+1)%tabs.length;else if(e.key==="ArrowLeft")n=(k+tabs.length-1)%tabs.length;
+        else if(e.key==="Home")n=0;else if(e.key==="End")n=tabs.length-1;else return;
+        e.preventDefault();show(n,true)})});
+  });
+  /* About: "Read more" toggle (button is hidden, and the text always shown, when JS is off) */
+  q(".hn-more-btn").forEach(function(b){
+    var p=d.getElementById(b.getAttribute("aria-controls"));b.hidden=false;p.classList.add("is-collapsible");
+    b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!o));p.classList.toggle("open",!o);b.textContent=o?b.dataset.more:b.dataset.less});
+  });
   /* Header "Find a Clinic" panel: Escape closes it (outside click is handled by js/main.js) */
   d.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
     q(".has-dropdown.is-open").forEach(function(i){i.classList.remove("is-open");var t=i.querySelector(".nav-link-toggle,.dropdown-toggle");if(t)t.setAttribute("aria-expanded","false");if(d.activeElement&&i.contains(d.activeElement))d.activeElement.blur()});

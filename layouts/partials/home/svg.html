@@ -1,0 +1,11 @@
+{{- /* Homepage line icons, drawn for this site (24x24 grid, 1.75px stroke, round caps/joins). Usage: partial "home/svg.html" "name" */ -}}
+{{- $p := "" -}}
+{{- if eq . "prosthetic" }}{{ $p = `<path d="M8 3h8l-1 7H9L8 3z"/><path d="M12 10v6"/><path d="M12 16l-2.5 1.5V21"/><path d="M9.5 21h7.5a2 2 0 0 0 0-4h-2.5"/>` }}
+{{- else if eq . "brace" }}{{ $p = `<path d="M9 3h6l1 18H8L9 3z"/><path d="M8.6 8h6.8M8.3 13h7.4M8.1 18h7.8"/><path d="M4.5 9v6M19.5 9v6"/>` }}
+{{- else if eq . "calendar" }}{{ $p = `<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/>` }}
+{{- else if eq . "shield" }}{{ $p = `<path d="M12 2.5l7 2.8v5c0 4.6-3 8-7 10.2-4-2.2-7-5.6-7-10.2v-5l7-2.8z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/>` }}
+{{- else if eq . "ruler" }}{{ $p = `<path d="M3 16.5L16.5 3 21 7.5 7.5 21 3 16.5z"/><path d="M7 13l2.5 2.5M10 10l2 2M13 7l2.5 2.5"/>` }}
+{{- else if eq . "heart" }}{{ $p = `<path d="M12 20.5s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7.6 4.5 4.5 0 0 1 20 10c0 5.8-8 10.5-8 10.5z"/>` }}
+{{- else if eq . "check" }}{{ $p = `<path d="M5 12.5l4.5 4.5L19 7.5"/>` }}
+{{- end -}}
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ $p | safeHTML }}</svg>

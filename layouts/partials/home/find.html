@@ -8,7 +8,7 @@
       <h2 id="hn-find-title">{{ $f.title }}</h2>
       <p class="hn-find-text">{{ $f.text }}</p>
       <div class="hn-find-search">{{ partial "home/clinic-search.html" .page }}</div>
-      <a class="hn-btn hn-btn-gold hn-btn-lg" href="{{ .book }}">{{ $f.cta_text }}</a>
+      <a class="hn-btn hn-btn-secondary hn-btn-lg" href="{{ .book }}">{{ $f.cta_text }}</a>
     </div>
     <div class="hn-find-tool hn-rv">
       {{ partial "home/clinic-map.html" (dict "page" .page "params" (dict "lazy" true)) }}

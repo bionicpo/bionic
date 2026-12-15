@@ -1,5 +1,6 @@
+{{- /* How it works: 4 image-led cards (photos already in static/images; per-step crop in content/_index.md home.steps.items). Step 2 text contains the real insurance-approval link. */ -}}
 {{- $st := .page.Params.home.steps -}}
-<section class="hn-sec hn-ice" aria-labelledby="hn-steps-title">
+<section class="hn-sec hn-ice hn-steps-sec" aria-labelledby="hn-steps-title">
   <div class="hn-wrap">
     <header class="hn-head hn-head-c hn-rv">
       <p class="hn-eyebrow">{{ $st.eyebrow }}</p>
@@ -7,9 +8,17 @@
     </header>
     <ol class="hn-steps">
       {{- range $i, $x := $st.items }}
-      <li class="hn-rv"{{ if $i }} style="--d:{{ mul $i 100 }}ms"{{ end }}><span class="hn-step-n" aria-hidden="true">{{ add $i 1 }}</span><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+      <li class="hn-step hn-rv" style="--d:{{ mul $i 120 }}ms">
+        <span class="hn-step-img" style="--pos:{{ .pos }}">{{ partial "home/img.html" (dict "src" .image "alt" .alt "w" 600) }}</span>
+        <span class="hn-step-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <span class="hn-step-ico" aria-hidden="true">{{ partial "home/svg.html" .icon }}</span>
+        <div class="hn-step-body">
+          <h3>{{ .title }}</h3>
+          <p>{{ .text | safeHTML }}</p>
+        </div>
+      </li>
       {{- end }}
     </ol>
-    <p class="hn-center"><a class="hn-btn hn-btn-gold hn-btn-lg" href="{{ .book }}">{{ $st.cta_text }}</a></p>
+    <p class="hn-center"><a class="hn-btn hn-btn-secondary hn-btn-lg" href="{{ .book }}">{{ $st.cta_text }}</a></p>
   </div>
 </section>

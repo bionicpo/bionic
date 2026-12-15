@@ -185,18 +185,60 @@ home:
     sub: Free consultation, no prescription needed.
     cta_label: Request a Consultation
     zip_label: Find a clinic
+    zip_placeholder: ZIP code, city or state
+    zip_states_title: Find a clinic near you
+    zip_all: View all locations
+    zip_none: No clinic found, try another ZIP or state
     # Looping muted background video: shown only when this file exists (static/videos/hero.mp4); the photo is the poster and fallback.
     video: /videos/hero.mp4
     image: images/home-hero/pink
     image_alt: Smiling woman in a pink T-shirt leaning on a red car, wearing a prosthetic leg
+  about:
+    # All text is from the old homepage (about.body, credentials.points, the old "Why Bionic?" block); title, image and CTA link come from the legacy about: block.
+    eyebrow: About Bionic
+    intro: At Bionic Prosthetics & Orthotics, we focus on care that fits your life, not just your device. Our team works closely with you to understand your needs, goals, and daily movement.
+    badge_since: Since 2007 · caring for patients
+    badge_abc: ABC accredited facilities
+    tiles:
+      - {icon: prosthetic, title: Prosthetics, text: "Artificial limbs that replace a missing arm, leg, hand, or foot."}
+      - {icon: brace, title: Orthotics, text: "Custom or prefabricated braces that support, align and protect your body."}
+      - {icon: shield, title: Certified clinicians, text: "Certified, state-licensed prosthetists and orthotists."}
+    serves_label: We provide services to
+    serves:
+      - All age groups
+      - Limb loss or limb difference
+      - Braces after injury or surgery
+      - Braces after stroke or a spinal condition
+    cta_text: Request a Consultation
+    team_text: Meet our team
+    more_label: Read more
+    less_label: Read less
+    more:
+      - Every solution is customized to support comfort, stability, and long-term confidence.
+      - Your doctor prescribes them, and a certified prosthetist or orthotist designs, fits, and adjusts them.
+      - At Bionic, that work is done by certified, state-licensed clinicians who have cared for patients since 2007. Our team includes experienced practitioners and all Bionic facilities are ABC accredited.
+      - We provide services to all age groups living with limb loss or limb difference, and anyone who needs a brace after injury, surgery, stroke, or a spinal condition.
+  focus:
+    eyebrow: What we support
+    title: Where we focus
+    intro: At Bionic Prosthetics & Orthotics, we begin with a detailed clinical evaluation to recommend solutions focused on function, comfort, and long-term use.
+    learn_more: Learn more
+    # one entry per tab, same order as services.items (text comes from the legacy services block)
+    tabs:
+      - {image: images/home-card-prosthetic-men, pos: "50% 40%", alt: "Four men standing together outdoors, three wearing prosthetic legs and one a prosthetic hand", link: /prosthetics/}
+      - {image: images/home-card-orthotic-brace-walker, pos: "50% 88%", alt: "A man standing with a walker, wearing a colorful ankle-foot brace on his lower leg", link: /orthotics/}
+      - {image: images/home-card-pediatric-boy-bed, pos: "50% 40%", alt: "A smiling boy lying on a bed wearing a patterned spinal brace", link: /prosthetics/pediatric/}
+  tech:
+    image: images/prosthetics-card-arm-prosthesis
+    image_alt: "Close-up of a carbon-fibre bionic arm prosthesis worn by a patient"
   care:
     eyebrow: What we do
     title: Care built around your life
+    intro: Every person’s movement is unique, and prosthetic or orthotic solutions should reflect your body, condition, and daily life.
     items:
-      - {icon: prosthetic, title: Prosthetics, text: "Custom legs and arms, designed around how you move.", url: /prosthetics/}
-      - {icon: orthotic, title: Orthotics, text: "Braces that support, align and protect.", url: /orthotics/}
-      - {icon: pediatric, title: Pediatric, text: "Devices that keep up as your child grows.", url: /prosthetics/pediatric/}
-      - {icon: droplet, title: Diabetic Foot Care, text: "Off-loading and protection for at-risk feet.", url: /lower-extremity/}
+      - {icon: leg, title: Prosthetics, url: /prosthetics/}
+      - {icon: afo, title: Orthotics, url: /orthotics/}
+      - {icon: family, title: Pediatrics, url: /prosthetics/pediatric/}
   stories:
     eyebrow: Patient stories
     title: Real people. Real progress.
@@ -230,11 +272,12 @@ home:
   steps:
     eyebrow: Simple from start to finish
     title: How it works
-    cta_text: Book a Free Consultation
+    cta_text: Request a Consultation
     items:
-      - {title: Free consultation, text: "Meet a certified clinician who listens first. No prescription needed to book."}
-      - {title: Fitting, text: "We design your device, fit it, and adjust it until it feels right."}
-      - {title: Follow-up, text: "We stay with you as your life and goals shift."}
+      - {icon: calendar, title: Free consultation, text: "Meet a certified clinician who listens first. No prescription needed to book.", image: images/blog-guidance-clinician-patient, pos: "50% 50%", alt: "A masked clinician seated beside a patient, talking while reviewing a device"}
+      - {icon: shield, title: Coverage and design, text: "We obtain your prescription, help with <a href=\"/book-appointment-pay-bill/\">insurance approval</a>, and design your device.", image: images/residency-hero-myoelectric-hand, pos: "55% 60%", alt: "Two clinicians at a desk with a tablet and a myoelectric hand"}
+      - {icon: ruler, title: Fitting, text: "We design your device, fit it, and adjust it until it feels right.", image: images/blog/what-is-gait-training-and-how-can-it-help-after-amputation, pos: "42% 60%", alt: "A clinician kneeling to fit a prosthetic leg on a seated patient in a rehabilitation gym"}
+      - {icon: heart, title: Follow-up, text: "We stay with you as your life and goals shift.", image: images/home-hero/stairs, pos: "50% 55%", alt: "A person with a prosthetic leg walking up outdoor stone steps"}
   find:
     eyebrow: Find a Clinic
     title: Prosthetics and orthotics clinics in 12 states
@@ -243,9 +286,9 @@ home:
   blog:
     eyebrow: Latest from the blog
     title: Learn, plan and feel prepared
+    intro: Practical guidance on prosthetic and orthotic care, from our clinicians.
     cta_text: View all posts
     cta_link: /blog/
-    count: 3
   faq:
     eyebrow: Good to know
     title: Frequently asked questions

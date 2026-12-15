@@ -1,17 +1,17 @@
 {{- $st := .page.Params.home.stories -}}
 <section class="hn-sec hn-stories" aria-labelledby="hn-stories-title">
   <div class="hn-wrap">
-    <header class="hn-head hn-stories-head hn-rv">
+    <header class="hn-head hn-head-c hn-stories-head">
       <p class="hn-eyebrow">{{ $st.eyebrow }}</p>
       <h2 id="hn-stories-title">{{ $st.title }}</h2>
     </header>
-    <div class="hn-carousel hn-rv" role="region" aria-roledescription="carousel" aria-label="Patient stories">
+    <div class="hn-carousel" role="region" aria-roledescription="carousel" aria-label="Patient stories">
       {{- /* Clean photo crops only (static/images/home/): no title cards, no text baked into images. */ -}}
       <div class="hn-track" tabindex="0">
         {{- range $i, $x := $st.items }}
         <article class="hn-slide" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $st.items }}">
           <div class="hn-slide-text">
-            <span class="hn-qmark" aria-hidden="true">“</span>
+            <span class="hn-qring" aria-hidden="true">{{ partial "home/lucide.html" "quote" }}</span>
             <blockquote><p>{{ .quote }}</p></blockquote>
             <p class="hn-slide-who"><strong>{{ .name }}</strong><span>{{ .device }} · {{ .location }}</span></p>
             <a class="hn-link" href="{{ .url | relURL }}">Read the story<span class="visually-hidden"> of {{ .name }}</span> {{ partial "icon.html" "arrow-right" }}</a>
@@ -22,9 +22,9 @@
       </div>
       <div class="hn-foot">
         <div class="hn-ctrl">
-          <button type="button" data-dir="-1" aria-label="Previous story">{{ partial "icon.html" "arrow-right" }}</button>
+          <button type="button" data-dir="-1" aria-label="Previous story">{{ partial "home/lucide.html" "chevron-left" }}</button>
           <div class="hn-dots"></div>
-          <button type="button" data-dir="1" aria-label="Next story">{{ partial "icon.html" "arrow-right" }}</button>
+          <button type="button" data-dir="1" aria-label="Next story">{{ partial "home/lucide.html" "chevron-right" }}</button>
         </div>
         <a class="hn-link hn-foot-link" href="{{ $st.cta_link | relURL }}">{{ $st.cta_text }} {{ partial "icon.html" "arrow-right" }}</a>
       </div>

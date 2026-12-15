@@ -1,16 +1,16 @@
 {{- /* FIND A CLINIC: the existing clinic search + state buttons + Leaflet map (home/clinic-search.html, home/clinic-map.html, js/clinic-map.js).
        Leaflet and clinic-map.js are loaded lazily by the page script when this section nears the viewport (or the form is touched). */ -}}
 {{- $f := .page.Params.home.find -}}
-<section class="hn-sec hn-find" id="find-a-clinic" aria-labelledby="hn-find-title">
+<section class="hn-sec hn-alt hn-find" id="find-a-clinic" aria-labelledby="hn-find-title">
   <div class="hn-wrap hn-find-grid">
-    <div class="hn-find-copy hn-rv">
+    <div class="hn-find-copy">
       <p class="hn-eyebrow">{{ $f.eyebrow }}</p>
       <h2 id="hn-find-title">{{ $f.title }}</h2>
       <p class="hn-find-text">{{ $f.text }}</p>
       <div class="hn-find-search">{{ partial "home/clinic-search.html" .page }}</div>
-      <a class="hn-btn hn-btn-secondary hn-btn-lg" href="{{ .book }}">{{ $f.cta_text }}</a>
+      <a class="hn-btn hn-btn-green" href="{{ .book }}">{{ $f.cta_text }}</a>
     </div>
-    <div class="hn-find-tool hn-rv">
+    <div class="hn-find-tool">
       {{ partial "home/clinic-map.html" (dict "page" .page "params" (dict "lazy" true)) }}
     </div>
   </div>

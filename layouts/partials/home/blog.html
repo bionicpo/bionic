@@ -1,28 +1,27 @@
-{{- /* Latest from the blog: three image-led cards (latest 3 posts); optional front-matter card_position sets the photo crop. Excerpt = post's SEO description, else the first sentence of its summary; "min read" is Hugo's computed reading time. */ -}}
+{{- /* From the blog: header row (label, heading, intro left; outline pill right) + editorial grid: 1 featured post (left) and 3 stacked rows (right) that fill the featured block's height. Each item = one stretched link: photo (no text on it), date, title only. Real posts and data; photo focus per post in $pos (default 50% 40%). */ -}}
 {{- $b := .page.Params.home.blog -}}
-{{- $all := (where site.RegularPages "Type" "blog-post").ByDate.Reverse -}}
-{{- $posts := first 3 $all -}}
+{{- $posts := first 4 ((where site.RegularPages "Type" "blog-post").ByDate.Reverse) -}}
+{{- $pos := dict "what-is-a-prosthetic-arm-a-complete-introduction-for-new-amputees" "30% 18%" "how-weather-affects-prosthetics-tips-for-managing-seasonal-changes" "50% 62%" "understanding-prosthetics-what-to-expect-after-limb-loss" "62% 62%" -}}
 <section class="hn-sec hn-blog-sec" aria-labelledby="hn-blog-title">
   <div class="hn-wrap">
-    <header class="hn-head hn-head-c hn-rv">
-      <p class="hn-eyebrow">{{ $b.eyebrow }}</p>
-      <h2 id="hn-blog-title">{{ $b.title }}</h2>
-      <p class="hn-intro">{{ $b.intro }}</p>
+    <header class="hn-blog-head">
+      <div>
+        <p class="hn-eyebrow">{{ $b.eyebrow }}</p>
+        <h2 id="hn-blog-title">{{ $b.title }}</h2>
+        <p class="hn-intro">{{ $b.intro }}</p>
+      </div>
+      <a class="hn-btn hn-btn-secondary hn-blog-all" href="{{ $b.cta_link | relURL }}">{{ $b.cta_text }}{{ partial "home/lucide.html" "arrow-right" }}</a>
     </header>
-    <ul class="hn-mag">
-      {{- range $k, $p := $posts }}
-      <li class="hn-mag-card hn-rv" style="--d:{{ mul $k 100 }}ms">
-        <a href="{{ $p.RelPermalink }}">
-          {{- with $p.Params.image }}<span class="hn-mag-img" style="--pos:{{ $p.Params.card_position | default "50% 40%" }}">{{ partial "home/img.html" (dict "src" (strings.TrimSuffix (path.Ext .) (strings.TrimPrefix "/" .)) "alt" "" "w" 700) }}</span>{{ end }}
-          {{- with $p.Params.categories }}<span class="hn-glass">{{ index . 0 }}</span>{{ end }}
-          <span class="hn-mag-body">
-            <h3>{{ $p.Title }}</h3>
-            <span class="hn-mag-row"><span class="hn-mag-meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2, 2006" }}</time> · {{ $p.ReadingTime }} min read</span><span class="hn-mag-go" aria-hidden="true">{{ partial "icon.html" "arrow-right" }}</span></span>
-          </span>
-        </a>
+    <ul class="hn-posts">
+      {{- range $i, $p := $posts }}
+      <li class="hn-post{{ if eq $i 0 }} hn-post-feat{{ end }}">
+        {{- with $p.Params.image }}<div class="hn-post-media" style="--pos:{{ index $pos $p.File.ContentBaseName | default "50% 40%" }}"><span class="hn-post-img">{{ partial "home/img.html" (dict "src" (strings.TrimSuffix (path.Ext .) (strings.TrimPrefix "/" .)) "alt" "" "w" (cond (eq $i 0) 900 400)) }}</span></div>{{ end }}
+        <div class="hn-post-body">
+          <p class="hn-date"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2, 2006" }}</time></p>
+          <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+        </div>
       </li>
       {{- end }}
     </ul>
-    <p class="hn-center"><a class="hn-btn hn-btn-secondary hn-btn-lg hn-caps" href="{{ $b.cta_link | relURL }}">{{ $b.cta_text }}</a></p>
   </div>
 </section>

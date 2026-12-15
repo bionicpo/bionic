@@ -1,11 +1,9 @@
 {{- $h := .page.Params.home.hero -}}
 <section class="hn-hero" aria-labelledby="hn-h1">
   <div class="hn-hero-media">
-    {{ partial "home/img.html" (dict "src" $h.image "alt" $h.image_alt "w" 1000 "eager" true) }}
-    {{- /* Looping background video: only rendered when the file exists (static/videos/hero.mp4), so the photo never becomes a broken-video box.
-           The photo above is the poster and fallback. Reduced motion: removed by the page script / hidden by CSS. */ -}}
-    {{- with $h.video }}{{ if os.FileExists (printf "static%s" .) }}
-    <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="{{ with resources.Get (printf "%s.webp" $h.image) }}{{ .RelPermalink }}{{ end }}"><source src="{{ . | relURL }}" type="video/mp4"></video>
+    {{- /* Looping background video, rendered only when the file exists. Source = home.hero.video in content/_index.md (path under static/, leading slash optional); change that one value to swap it. No poster and no photo behind it: the hero shows a plain solid colour first (CSS), the video fades in when it plays (class is-ready, set by the page script). Reduced motion / error: the video is removed and the solid colour stays. */ -}}
+    {{- with $h.video }}{{ $v := printf "/%s" (strings.TrimPrefix "/" .) }}{{ if os.FileExists (printf "static%s" $v) }}
+    <video autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="{{ $v | relURL }}" type="video/mp4"></video>
     {{- end }}{{ end }}
   </div>
   <div class="hn-wrap hn-hero-in">
@@ -13,7 +11,7 @@
     <h1 id="hn-h1">{{ $h.headline }}</h1>
     <p class="hn-hero-sub">{{ $h.sub }}</p>
     <div class="hn-hero-actions">
-      <a class="hn-btn hn-btn-green hn-btn-lg" href="{{ .book }}">{{ $h.cta_label }}</a>
+      <a class="hn-btn hn-btn-green" href="{{ .book }}">{{ $h.cta_label }}</a>
       {{- /* Same live search as the header dropdown: .clinic-qs / .clinic-qs-input / .clinic-qs-results are driven by js/clinic-search.js; the panel behaviour (states, button, outside click) is in the page script. */}}
       <div class="hn-zipbox clinic-qs" data-zipbox>
         <form class="hn-zip" action="{{ "/locations/" | relURL }}" method="get" role="search" novalidate>

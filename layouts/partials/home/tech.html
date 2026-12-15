@@ -1,17 +1,13 @@
-{{- /* Innovation in motion: real text from the old homepage (content/_index.md: technology); chips are the existing "hero_chips" of /prosthetics/technology/. */ -}}
+{{- /* Innovation in motion: image left (no text on it), text + one button right, light grey background. Text from content/_index.md: technology. */ -}}
 {{- $t := .page.Params.technology -}}{{- $img := .page.Params.home.tech -}}
-{{- $chips := slice -}}{{- with site.GetPage "/prosthetics/technology" }}{{ $chips = .Params.hero_chips | default slice }}{{ end -}}
-<section class="hn-tech-sec" aria-labelledby="hn-tech-title">
-  <div class="hn-wrap">
-    <div class="hn-tech hn-rv">
-      <div class="hn-tech-copy">
-        <p class="hn-eyebrow">{{ $t.eyebrow | title }}</p>
-        <h2 id="hn-tech-title">{{ $t.title }}</h2>
-        <p>{{ $t.body }}</p>
-        {{- with $chips }}<ul class="hn-chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-        <a class="hn-btn hn-btn-green" href="{{ $t.cta_link | relURL }}">{{ $t.cta_text }}</a>
-      </div>
-      <div class="hn-tech-img">{{ partial "home/img.html" (dict "src" $img.image "alt" $img.image_alt "w" 700) }}</div>
+<section class="hn-sec hn-tech-sec" aria-labelledby="hn-tech-title">
+  <div class="hn-wrap hn-tech">
+    <div class="hn-tech-img">{{ partial "home/img.html" (dict "src" $img.image "alt" $img.image_alt "w" 700) }}</div>
+    <div class="hn-tech-copy">
+      <p class="hn-eyebrow">{{ $t.eyebrow | title }}</p>
+      <h2 id="hn-tech-title">{{ $t.title }}</h2>
+      <p>{{ $t.body }}</p>
+      <a class="hn-btn hn-btn-green" href="{{ $t.cta_link | relURL }}">{{ $t.cta_text }}</a>
     </div>
   </div>
 </section>

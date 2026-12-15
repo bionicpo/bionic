@@ -1,24 +1,21 @@
-{{- /* How it works: 4 image-led cards (photos already in static/images; per-step crop in content/_index.md home.steps.items). Step 2 text contains the real insurance-approval link. */ -}}
+{{- /* How it works: full-width row of 4 portrait photo cards. Only the step heading sits on the photo. Photos, titles, alt: content/_index.md home.steps.items (image/pos/alt/title). The step text stays in content but is not shown. */ -}}
 {{- $st := .page.Params.home.steps -}}
-<section class="hn-sec hn-ice hn-steps-sec" aria-labelledby="hn-steps-title">
+<section class="hn-sec hn-line hn-steps-sec" aria-labelledby="hn-steps-title">
   <div class="hn-wrap">
-    <header class="hn-head hn-head-c hn-rv">
+    <header class="hn-head hn-head-c">
       <p class="hn-eyebrow">{{ $st.eyebrow }}</p>
       <h2 id="hn-steps-title">{{ $st.title }}</h2>
     </header>
-    <ol class="hn-steps">
-      {{- range $i, $x := $st.items }}
-      <li class="hn-step hn-rv" style="--d:{{ mul $i 120 }}ms">
-        <span class="hn-step-img" style="--pos:{{ .pos }}">{{ partial "home/img.html" (dict "src" .image "alt" .alt "w" 600) }}</span>
-        <span class="hn-step-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
-        <span class="hn-step-ico" aria-hidden="true">{{ partial "home/svg.html" .icon }}</span>
-        <div class="hn-step-body">
-          <h3>{{ .title }}</h3>
-          <p>{{ .text | safeHTML }}</p>
-        </div>
-      </li>
-      {{- end }}
-    </ol>
-    <p class="hn-center"><a class="hn-btn hn-btn-secondary hn-btn-lg" href="{{ .book }}">{{ $st.cta_text }}</a></p>
   </div>
+  <ol class="hn-steps">
+    {{- range $i, $x := $st.items }}
+    <li class="hn-step">
+      <div class="hn-step-card" style="--pos:{{ .pos }}">
+        {{ partial "home/img.html" (dict "src" .image "alt" .alt "w" 700) }}
+        <h3 class="hn-step-title"><span class="visually-hidden">Step {{ add $i 1 }}: </span>{{ .title }}</h3>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+  <div class="hn-wrap"><p class="hn-center hn-steps-cta"><a class="hn-btn hn-btn-green" href="{{ .book }}">{{ $st.cta_text }}</a></p></div>
 </section>

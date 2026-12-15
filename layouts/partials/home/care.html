@@ -1,16 +1,16 @@
 {{- $c := .page.Params.home.care -}}
 <section class="hn-sec" aria-labelledby="hn-care-title">
   <div class="hn-wrap">
-    <header class="hn-head hn-head-c hn-rv">
+    <header class="hn-head hn-head-c">
       <p class="hn-eyebrow">{{ $c.eyebrow }}</p>
       <h2 id="hn-care-title">{{ $c.title }}</h2>
       <p class="hn-intro">{{ $c.intro }}</p>
     </header>
-    {{- /* The site has no separate upper-limb / lower-limb pages, so: 3 cards (Prosthetics, Orthotics, Pediatrics). Illustrations: partials/home/illus.html */ -}}
+    {{- /* The site has no separate upper-limb / lower-limb pages, so: 3 cards. Icons: Lucide (generic, ISC licence) via partials/home/lucide.html */ -}}
     <ul class="hn-cards">
-      {{- range $k, $x := $c.items }}
-      <li class="hn-card hn-rv" style="--d:{{ mul $k 80 }}ms">
-        <span class="hn-card-ico">{{ partial "home/illus.html" .icon }}</span>
+      {{- range $c.items }}
+      <li class="hn-card">
+        <span class="hn-ring">{{ partial "home/lucide.html" .icon }}</span>
         <h3><a href="{{ .url | relURL }}">{{ .title }}</a></h3>
         <span class="hn-explore" aria-hidden="true">Explore &raquo;</span>
       </li>

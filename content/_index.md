@@ -189,14 +189,20 @@ home:
     zip_states_title: Find a clinic near you
     zip_all: View all locations
     zip_none: No clinic found, try another ZIP or state
-    # Looping muted background video: shown only when this file exists (static/videos/hero.mp4); the photo is the poster and fallback.
+    # Hero background video: the ONE place to swap it (path under static/). If the file is missing or fails to load, the hero stays the solid #26323C with the text readable. No poster or photo.
     video: /videos/hero.mp4
-    image: images/home-hero/pink
-    image_alt: Smiling woman in a pink T-shirt leaning on a red car, wearing a prosthetic leg
   about:
     # All text is from the old homepage (about.body, credentials.points, the old "Why Bionic?" block); title, image and CTA link come from the legacy about: block.
     eyebrow: About Bionic
     intro: At Bionic Prosthetics & Orthotics, we focus on care that fits your life, not just your device. Our team works closely with you to understand your needs, goals, and daily movement.
+    points: # three one-line points (existing wording: certified clinicians tile, ABC accreditation, all age groups)
+      - Certified, state-licensed prosthetists and orthotists
+      - ABC accredited facilities
+      - Care for all age groups
+    # About photo: to swap it change `image` (path under static/images, no extension) and `image_alt`; `pos` keeps faces visible in the 16:11 crop.
+    image: images/grow-why-bionic-team
+    image_alt: "Smiling Bionic team members in matching blue polos at a trade event"
+    pos: "50% 30%"
     badge_since: Since 2007 · caring for patients
     badge_abc: ABC accredited facilities
     tiles:
@@ -223,6 +229,11 @@ home:
     title: Where we focus
     intro: At Bionic Prosthetics & Orthotics, we begin with a detailed clinical evaluation to recommend solutions focused on function, comfort, and long-term use.
     learn_more: Learn more
+    # three short blocks (title + one line + up to 3 bullets), wording trimmed from the services block below; the full text stays in services.items
+    blocks:
+      - {title: Prosthetic Care, line: "Support for upper- and lower-limb loss or limb difference at every stage of life.", link: /prosthetics/}
+      - {title: Orthotic Care, line: "Support for the body’s structure, better alignment, and less strain on muscles and joints.", link: /orthotics/}
+      - {title: Pediatric Prosthetics & Orthotics, line: "Children’s needs change as they grow, develop, and become more active.", link: /prosthetics/pediatric/}
     # one entry per tab, same order as services.items (text comes from the legacy services block)
     tabs:
       - {image: images/home-card-prosthetic-men, pos: "50% 40%", alt: "Four men standing together outdoors, three wearing prosthetic legs and one a prosthetic hand", link: /prosthetics/}
@@ -236,9 +247,9 @@ home:
     title: Care built around your life
     intro: Every person’s movement is unique, and prosthetic or orthotic solutions should reflect your body, condition, and daily life.
     items:
-      - {icon: leg, title: Prosthetics, url: /prosthetics/}
-      - {icon: afo, title: Orthotics, url: /orthotics/}
-      - {icon: family, title: Pediatrics, url: /prosthetics/pediatric/}
+      - {icon: footprints, title: Prosthetics, url: /prosthetics/}
+      - {icon: activity, title: Orthotics, url: /orthotics/}
+      - {icon: baby, title: Pediatrics, url: /prosthetics/pediatric/}
   stories:
     eyebrow: Patient stories
     title: Real people. Real progress.
@@ -274,17 +285,17 @@ home:
     title: How it works
     cta_text: Request a Consultation
     items:
-      - {icon: calendar, title: Free consultation, text: "Meet a certified clinician who listens first. No prescription needed to book.", image: images/blog-guidance-clinician-patient, pos: "50% 50%", alt: "A masked clinician seated beside a patient, talking while reviewing a device"}
-      - {icon: shield, title: Coverage and design, text: "We obtain your prescription, help with <a href=\"/book-appointment-pay-bill/\">insurance approval</a>, and design your device.", image: images/residency-hero-myoelectric-hand, pos: "55% 60%", alt: "Two clinicians at a desk with a tablet and a myoelectric hand"}
+      - {icon: calendar-check, title: Free consultation, text: "Meet a certified clinician who listens first. No prescription needed to book.", image: images/blog-guidance-clinician-patient, pos: "50% 50%", alt: "A masked clinician seated beside a patient, talking while reviewing a device"}
+      - {icon: shield-check, title: Coverage and design, text: "We obtain your prescription, help with <a href=\"/book-appointment-pay-bill/\">insurance approval</a>, and design your device.", image: images/residency-hero-myoelectric-hand, pos: "55% 60%", alt: "Two clinicians at a desk with a tablet and a myoelectric hand"}
       - {icon: ruler, title: Fitting, text: "We design your device, fit it, and adjust it until it feels right.", image: images/blog/what-is-gait-training-and-how-can-it-help-after-amputation, pos: "42% 60%", alt: "A clinician kneeling to fit a prosthetic leg on a seated patient in a rehabilitation gym"}
-      - {icon: heart, title: Follow-up, text: "We stay with you as your life and goals shift.", image: images/home-hero/stairs, pos: "50% 55%", alt: "A person with a prosthetic leg walking up outdoor stone steps"}
+      - {icon: heart-pulse, title: Follow-up, text: "We stay with you as your life and goals shift.", image: images/home-hero/stairs, pos: "50% 55%", alt: "A person with a prosthetic leg walking up outdoor stone steps"}
   find:
     eyebrow: Find a Clinic
     title: Prosthetics and orthotics clinics in 12 states
     text: Search by ZIP code or state to find your closest clinic.
     cta_text: Request a Consultation
   blog:
-    eyebrow: Latest from the blog
+    eyebrow: From the blog
     title: Learn, plan and feel prepared
     intro: Practical guidance on prosthetic and orthotic care, from our clinicians.
     cta_text: View all posts

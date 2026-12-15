@@ -61,9 +61,7 @@
 {{ if eq .Type "blog-post" }}{{ $parts = $parts | append (resources.Get "css/post.css").Content }}{{ end }}
 {{ $parts = $parts | append (printf "@media (max-width: 1024px){%s}" (resources.Get "css/responsive/tablet.css").Content) (printf "@media (max-width: 640px){%s}" (resources.Get "css/responsive/mobile.css").Content) }}
 {{ if .IsHome }}{{ $parts = $parts | append (resources.Get "css/home.css").Content }}{{ end }}
-{{ if eq .Type "home-v2" }}{{ $parts = $parts | append (resources.Get "css/home-v2.css").Content }}{{ end }}
-{{ if eq .Type "home-v4" }}{{ $parts = $parts | append (resources.Get "css/home-v4.css").Content }}{{ end }}
 {{ $parts = $parts | append (resources.Get "css/typography.css").Content }}
-{{ $bundle := delimit $parts "\n" | resources.FromString (printf "css/bundle-%s.css" (cond .IsHome "home" (cond (in (slice "home-v2" "home-v4") .Type) .Type (cond (eq .Type "blog-post") "post" "site")))) | resources.Minify | resources.Fingerprint }}
+{{ $bundle := delimit $parts "\n" | resources.FromString (printf "css/bundle-%s.css" (cond .IsHome "home" (cond (eq .Type "blog-post") "post" "site"))) | resources.Minify | resources.Fingerprint }}
 <link rel="preload" as="style" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}"></noscript>

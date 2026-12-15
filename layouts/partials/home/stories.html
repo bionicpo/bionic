@@ -1,7 +1,7 @@
 {{- $st := .page.Params.home.stories -}}
-<section class="hn-sec" aria-labelledby="hn-stories-title">
+<section class="hn-sec hn-stories" aria-labelledby="hn-stories-title">
   <div class="hn-wrap">
-    <header class="hn-head hn-rv">
+    <header class="hn-head hn-stories-head hn-rv">
       <p class="hn-eyebrow">{{ $st.eyebrow }}</p>
       <h2 id="hn-stories-title">{{ $st.title }}</h2>
     </header>
@@ -16,16 +16,18 @@
             <p class="hn-slide-who"><strong>{{ .name }}</strong><span>{{ .device }} · {{ .location }}</span></p>
             <a class="hn-link" href="{{ .url | relURL }}">Read the story<span class="visually-hidden"> of {{ .name }}</span> {{ partial "icon.html" "arrow-right" }}</a>
           </div>
-          <div class="hn-slide-photo">{{ partial "home/img.html" (dict "src" .image "alt" .alt "w" 800) }}</div>
+          <div class="hn-slide-photo"{{ with .photo_position }} style="--pos:{{ . }}"{{ end }}>{{ partial "home/img.html" (dict "src" .image "alt" .alt "w" 800) }}</div>
         </article>
         {{- end }}
       </div>
-      <div class="hn-ctrl">
-        <button type="button" data-dir="-1" aria-label="Previous story">{{ partial "icon.html" "arrow-right" }}</button>
-        <div class="hn-dots"></div>
-        <button type="button" data-dir="1" aria-label="Next story">{{ partial "icon.html" "arrow-right" }}</button>
+      <div class="hn-foot">
+        <div class="hn-ctrl">
+          <button type="button" data-dir="-1" aria-label="Previous story">{{ partial "icon.html" "arrow-right" }}</button>
+          <div class="hn-dots"></div>
+          <button type="button" data-dir="1" aria-label="Next story">{{ partial "icon.html" "arrow-right" }}</button>
+        </div>
+        <a class="hn-link hn-foot-link" href="{{ $st.cta_link | relURL }}">{{ $st.cta_text }} {{ partial "icon.html" "arrow-right" }}</a>
       </div>
     </div>
-    <p class="hn-center"><a class="hn-link" href="{{ $st.cta_link | relURL }}">{{ $st.cta_text }} {{ partial "icon.html" "arrow-right" }}</a></p>
   </div>
 </section>

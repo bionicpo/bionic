@@ -209,6 +209,7 @@ home:
         location: Merrillville, IN
         url: /post/success-story-peter/
         image: images/home-stories/peter
+        photo_position: "50% 25%" # object-position inside the portrait (4:5) photo panel
         alt: Peter Morrison riding a horse over a jump in an outdoor arena
       - quote: Bionic is by far the best experience I've had thus far.
         name: Reynaldo “Rey” Morales
@@ -216,6 +217,7 @@ home:
         location: Merrillville, IN
         url: /post/success-story-rey/
         image: images/home-stories/rey
+        photo_position: "50% 40%" # object-position inside the portrait (4:5) photo panel
         alt: Reynaldo Morales seated in the clinic while a clinician adjusts his prosthetic leg
       - quote: Sometimes progress doesn’t arrive loudly. It shows up quietly, in steadier steps.
         name: Jada
@@ -223,6 +225,7 @@ home:
         location: Joliet, IL
         url: /post/jada-s-pediatric-afo-success-story/
         image: images/home-stories/jada
+        photo_position: "50% 50%" # object-position inside the portrait (4:5) photo panel
         alt: Jada, a smiling young girl in a light-blue dress, standing on a wooden deck outdoors
   steps:
     eyebrow: Simple from start to finish

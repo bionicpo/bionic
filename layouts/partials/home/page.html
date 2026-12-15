@@ -1,0 +1,78 @@
+{{- /* Brand kit: Bionic Blue #1D3F96, Bionic Green #4DAC43, Ice Blue #E5EFFA, Slate Blue #57708E, Graphite #354454, Cool Gray #E8EDF2.
+       Gold accent (client request) lives in CSS variables --hn-gold-1/--hn-gold-2/--hn-gold-text in assets/css/home.css. */ -}}
+{{- $phone := hugo.Data.site.phone -}}
+{{- $tel := partial "tel.html" $phone -}}
+{{- $loc := partialCached "locations-data.html" . -}}
+{{- $book := "/contact/" | relURL -}}
+{{- $founded := 2007 -}}
+{{- $d := dict "page" . "phone" $phone "tel" $tel "loc" $loc "book" $book "founded" $founded "years" (sub now.Year $founded) -}}
+
+{{ partial "home/hero.html" $d }}
+{{ partial "home/stats.html" $d }}
+{{ partial "home/care.html" $d }}
+{{ partial "home/stories.html" $d }}
+{{ partial "home/steps.html" $d }}
+{{ partial "home/find.html" $d }}
+{{ partial "home/blog.html" $d }}
+{{ partial "home/faq.html" $d }}
+
+<nav class="hn-bar" aria-label="Quick actions">
+  <a class="hn-btn hn-btn-line" href="tel:{{ $tel }}">{{ partial "icon.html" "phone" }} Call</a>
+  <a class="hn-btn hn-btn-gold" href="{{ $book }}">Request a Consultation</a>
+</nav>
+
+{{ $cm := partial "asset.html" "js/clinic-map.js" }}
+<script>
+/* Optional: soft scroll reveals + story carousel arrows/dots. The page is fully usable without it
+   (the carousel still swipes/scrolls natively) and it does nothing for reveals under prefers-reduced-motion. */
+(function(){
+  var d=document,root=d.documentElement,q=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
+  var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Header "Find a Clinic" panel: Escape closes it (outside click is handled by js/main.js) */
+  d.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
+    q(".has-dropdown.is-open").forEach(function(i){i.classList.remove("is-open");var t=i.querySelector(".nav-link-toggle,.dropdown-toggle");if(t)t.setAttribute("aria-expanded","false");if(d.activeElement&&i.contains(d.activeElement))d.activeElement.blur()});
+    var b=d.getElementById("hn-nav-t");if(b&&b.checked)b.checked=false},true);
+  /* Leaflet + js/clinic-map.js (the existing clinic finder) load only when the Find a Clinic section is near the viewport, or its form is touched */
+  var sec=d.getElementById("find-a-clinic"),mapState=0,pend=false;
+  function loadMap(){
+    if(mapState)return;mapState=1;
+    var l=d.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";l.integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";l.crossOrigin="";d.head.appendChild(l);
+    var a=d.createElement("script");a.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";a.integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";a.crossOrigin="";
+    a.onload=function(){var b=d.createElement("script");b.src="{{ $cm.RelPermalink }}";b.integrity="{{ $cm.Data.Integrity }}";b.crossOrigin="anonymous";d.body.appendChild(b)};
+    a.onerror=function(){mapState=0};
+    d.body.appendChild(a);
+  }
+  if(sec){
+    if("IntersectionObserver" in window){var mo=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadMap();mo.disconnect()}},{rootMargin:"600px 0px"});mo.observe(sec)}else{loadMap()}
+    ["focusin","pointerdown","touchstart"].forEach(function(ev){sec.addEventListener(ev,loadMap,{passive:true})});
+    /* a search sent before the map code is ready is replayed once it is */
+    var f=d.getElementById("clinic-search-form");
+    if(f)f.addEventListener("submit",function(e){var m=d.getElementById("clinic-map");
+      if(m&&m.classList.contains("leaflet-container"))return;
+      e.preventDefault();e.stopImmediatePropagation();loadMap();if(pend)return;pend=true;
+      var n=0,t=setInterval(function(){if((m&&m.classList.contains("leaflet-container"))||++n>100){clearInterval(t);pend=false;if(n<=100)f.requestSubmit()}},100)},true);
+  }
+  q(".hn-carousel").forEach(function(c){
+    var tr=c.querySelector(".hn-track"),sl=q(".hn-slide",c),dots=c.querySelector(".hn-dots"),i=0;
+    c.classList.add("is-live");
+    sl.forEach(function(_,k){var b=d.createElement("button");b.type="button";b.setAttribute("aria-label","Story "+(k+1)+" of "+sl.length);b.addEventListener("click",function(){go(k)});dots.appendChild(b)});
+    function go(k){k=Math.max(0,Math.min(sl.length-1,k));tr.scrollTo({left:k*tr.clientWidth,behavior:rm?"auto":"smooth"})}
+    function sync(){i=Math.round(tr.scrollLeft/tr.clientWidth);q("button",dots).forEach(function(b,k){b.setAttribute("aria-current",k===i?"true":"false")});
+      c.querySelector("[data-dir='-1']").disabled=i===0;c.querySelector("[data-dir='1']").disabled=i===sl.length-1}
+    var t;tr.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(sync,60)});sync();
+    c.querySelector("[data-dir='-1']").addEventListener("click",function(){go(i-1)});
+    c.querySelector("[data-dir='1']").addEventListener("click",function(){go(i+1)});
+  });
+  q(".hn-hero video").forEach(function(v){
+    if(rm){v.remove();return}
+    v.addEventListener("playing",function(){v.classList.add("is-playing")});
+    v.addEventListener("error",function(){v.remove()});
+    var f=v.querySelector("source");if(f)f.addEventListener("error",function(){v.remove()});
+    var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){v.remove()});
+  });
+  if(rm||!("IntersectionObserver" in window))return;
+  root.classList.add("hn-anim");
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08,rootMargin:"0px 0px -4% 0px"});
+  q(".hn-rv").forEach(function(el){io.observe(el)});
+})();
+</script>

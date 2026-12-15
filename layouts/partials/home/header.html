@@ -1,0 +1,46 @@
+{{- $s := hugo.Data.site -}}
+{{- $nav := hugo.Data.navigation -}}
+<div class="hn-topbar">
+  <div class="hn-wrap hn-topbar-in">
+    <a class="hn-top-phone" href="tel:{{ partial "tel.html" $s.phone }}"><span class="hn-ico">{{ partial "icon.html" "phone" }}</span>New patients: <strong>{{ $s.phone }}</strong></a>
+    <div class="hn-top-links">
+      {{ range $s.header.utility_links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}
+    </div>
+    <div class="hn-top-social">
+      <a href="{{ $s.social.facebook }}" aria-label="Facebook">{{ partial "icon.html" "facebook" }}</a>
+      <a href="{{ $s.social.instagram }}" aria-label="Instagram">{{ partial "icon.html" "instagram" }}</a>
+      <a href="{{ $s.social.linkedin }}" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>
+    </div>
+  </div>
+</div>
+<header class="hn-header">
+  <div class="hn-wrap hn-header-in">
+    <a class="hn-logo" href="/"><img src="{{ $s.logo }}" alt="{{ site.Title }}" width="150" height="48"></a>
+
+    <input type="checkbox" id="hn-nav-t" class="hn-nav-t" aria-label="Open the menu">
+    <label for="hn-nav-t" class="hn-burger-l" aria-hidden="true"><span class="hn-burger"></span></label>
+    <nav class="hn-nav" aria-label="Main navigation">
+        <ul>
+          {{- range $nav.main }}
+          <li class="{{ if .children }}has-sub{{ end }}">
+            <a href="{{ .url }}">{{ .name }}{{ if .children }}<span class="hn-chev" aria-hidden="true">{{ partial "icon.html" "chevron" }}</span>{{ end }}</a>
+            {{- with .children }}
+            <ul class="hn-sub">{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+        {{- /* mobile menu: same Find a Clinic panel (partials/locations-menu.html, driven by js/main.js + js/clinic-search.js) as an accordion */ -}}
+        <div class="has-dropdown nav-find-mobile hn-find-m">
+          <button type="button" class="nav-link nav-link-toggle" aria-expanded="false">{{ $s.header.find_clinic_label }}<span class="nav-chevron">{{ partial "icon.html" "chevron" }}</span></button>
+          {{ partial "locations-menu.html" . }}
+        </div>
+    </nav>
+
+    <div class="has-dropdown header-find hn-find-d">
+      <button type="button" class="dropdown-toggle hn-find-btn" aria-expanded="false"><span class="icon-sm">{{ partial "icon.html" "pin" }}</span>{{ $s.header.find_clinic_label }}<span class="nav-chevron">{{ partial "icon.html" "chevron" }}</span></button>
+      {{ partial "locations-menu.html" . }}
+    </div>
+    <a class="hn-btn hn-btn-gold hn-header-cta" href="{{ $s.header.consultation_link }}">{{ $s.header.consultation_label }}</a>
+  </div>
+</header>

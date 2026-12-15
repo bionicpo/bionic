@@ -1,0 +1,20 @@
+{{- $c := .page.Params.home.care -}}
+<section class="hn-sec hn-ice" aria-labelledby="hn-care-title">
+  <div class="hn-wrap">
+    <header class="hn-head hn-rv">
+      <p class="hn-eyebrow">{{ $c.eyebrow }}</p>
+      <h2 id="hn-care-title">{{ $c.title }}</h2>
+    </header>
+    <ul class="hn-cards">
+      {{- /* Diabetic foot care has no page of its own: it points to Lower Extremity Orthotics (off-loading, diabetic foot conditions). */ -}}
+      {{- range $k, $x := $c.items }}
+      <li class="hn-card hn-rv" style="--d:{{ mul $k 80 }}ms">
+        <span class="hn-card-ico" aria-hidden="true">{{ partial "icon.html" .icon }}</span>
+        <h3><a href="{{ .url | relURL }}">{{ .title }}</a></h3>
+        <p>{{ .text }}</p>
+        <span class="hn-explore" aria-hidden="true">Explore {{ partial "icon.html" "arrow-right" }}</span>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

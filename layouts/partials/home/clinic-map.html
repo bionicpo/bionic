@@ -22,6 +22,10 @@
   <div id="clinic-map" class="clinic-map" data-src="{{ "locations/index.json" | relURL }}" role="region" aria-label="Map of Bionic clinic locations"></div>
   <a href="/locations/" class="clinic-map-state-link" id="clinic-map-state-link" hidden></a>
 </div>
+{{- if $p.lazy }}
+{{- /* homepage: Leaflet + clinic-map.js are injected by the page script when the map nears the viewport (see home/page.html) */ -}}
+{{- else }}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 {{ $j := partial "asset.html" "js/clinic-map.js" }}<script src="{{ $j.RelPermalink }}" integrity="{{ $j.Data.Integrity }}" defer></script>
+{{- end }}

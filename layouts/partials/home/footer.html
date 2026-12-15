@@ -1,0 +1,43 @@
+{{- $s := hugo.Data.site -}}
+{{- $nav := hugo.Data.navigation -}}
+<footer class="hn-footer">
+  <div class="hn-wrap hn-footer-grid">
+    <div class="hn-footer-brand">
+      <a href="/"><img src="{{ $s.logo }}" alt="{{ site.Title }}" width="150" height="48" loading="lazy"></a>
+      <p>{{ $s.footer.blurb }}</p>
+      <address>
+        <a href="tel:{{ partial "tel.html" $s.phone }}">New patients: {{ $s.phone }}</a>
+        <a href="mailto:{{ $s.email }}">{{ $s.email }}</a>
+        <span>{{ $s.address }}</span>
+      </address>
+      <div class="hn-footer-social">
+        <a href="{{ $s.social.facebook }}" aria-label="Facebook">{{ partial "icon.html" "facebook" }}</a>
+        <a href="{{ $s.social.instagram }}" aria-label="Instagram">{{ partial "icon.html" "instagram" }}</a>
+        <a href="{{ $s.social.linkedin }}" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>
+      </div>
+    </div>
+    <nav aria-label="About Bionic">
+      <p class="hn-footer-h">About</p>
+      <ul>
+        <li><a href="/about-us/">About Us</a></li><li><a href="/team/">Clinical Team</a></li><li><a href="/executive-team/">Executive Team</a></li><li><a href="/success-stories/">Success Stories</a></li><li><a href="/blog/">Blog</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="For patients">
+      <p class="hn-footer-h">Patients</p>
+      <ul>
+        <li><a href="/locations/">Find a Clinic</a></li><li><a href="/contact/">Request a Consultation</a></li><li><a href="/book-appointment-pay-bill/">Pay My Bill</a></li><li><a href="/patient-resources/">Patient Resources</a></li><li><a href="/faqs/">FAQs</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Careers">
+      <p class="hn-footer-h">Careers</p>
+      <ul>
+        <li><a href="/careers/">All Careers</a></li>
+        {{- range $nav.footer_career }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+      </ul>
+    </nav>
+  </div>
+  <div class="hn-wrap hn-footer-bottom">
+    <p>&copy; {{ now.Year }} {{ $s.legal_name | default site.Title }}. {{ $s.footer.rights_text }}</p>
+    <div>{{ range $nav.footer_legal }}<a href="{{ .url }}">{{ if eq .url "/accredited/" }}Accreditation{{ else }}{{ .name }}{{ end }}</a>{{ end }}</div>
+  </div>
+</footer>

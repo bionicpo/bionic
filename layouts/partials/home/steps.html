@@ -1,0 +1,15 @@
+{{- $st := .page.Params.home.steps -}}
+<section class="hn-sec hn-ice" aria-labelledby="hn-steps-title">
+  <div class="hn-wrap">
+    <header class="hn-head hn-head-c hn-rv">
+      <p class="hn-eyebrow">{{ $st.eyebrow }}</p>
+      <h2 id="hn-steps-title">{{ $st.title }}</h2>
+    </header>
+    <ol class="hn-steps">
+      {{- range $i, $x := $st.items }}
+      <li class="hn-rv"{{ if $i }} style="--d:{{ mul $i 100 }}ms"{{ end }}><span class="hn-step-n" aria-hidden="true">{{ add $i 1 }}</span><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+      {{- end }}
+    </ol>
+    <p class="hn-center"><a class="hn-btn hn-btn-gold hn-btn-lg" href="{{ .book }}">{{ $st.cta_text }}</a></p>
+  </div>
+</section>

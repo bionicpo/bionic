@@ -24,12 +24,12 @@
 <body{{ with .Params.body_class }} class="{{ . }}"{{ end }}>
   {{ partial "gtm-body.html" . }}
   <a href="#main" class="skip-link">Skip to main content</a>
-  {{ partial "header.html" . }}
+  {{ if .IsHome }}{{ partial "home/header.html" . }}{{ else }}{{ partial "header.html" . }}{{ end }}
   <main id="main">
     {{ block "main" . }}{{ end }}
   </main>
-  {{ partial "footer.html" . }}
-  {{ partial "mobile-bar.html" . }}
+  {{ if .IsHome }}{{ partial "home/footer.html" . }}{{ else }}{{ partial "footer.html" . }}
+  {{ partial "mobile-bar.html" . }}{{ end }}
   {{ $j := partial "asset.html" "js/main.js" }}<script src="{{ $j.RelPermalink }}" integrity="{{ $j.Data.Integrity }}" defer></script>
   {{ $j2 := partial "asset.html" "js/clinic-search.js" }}<script src="{{ $j2.RelPermalink }}" integrity="{{ $j2.Data.Integrity }}" defer></script>
   {{ if eq .Type "blog-post" }}{{ $j3 := partial "asset.html" "js/post-reading.js" }}<script src="{{ $j3.RelPermalink }}" integrity="{{ $j3.Data.Integrity }}" defer></script>{{ end }}

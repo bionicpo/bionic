@@ -1,0 +1,25 @@
+{{- $h := .page.Params.home.hero -}}
+<section class="hn-hero" aria-labelledby="hn-h1">
+  <div class="hn-hero-media">
+    {{ partial "home/img.html" (dict "src" $h.image "alt" $h.image_alt "w" 1000 "eager" true) }}
+    {{- /* Looping background video: only rendered when the file exists (static/videos/hero.mp4), so the photo never becomes a broken-video box.
+           The photo above is the poster and fallback. Reduced motion: removed by the page script / hidden by CSS. */ -}}
+    {{- with $h.video }}{{ if os.FileExists (printf "static%s" .) }}
+    <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="{{ with resources.Get (printf "%s.webp" $h.image) }}{{ .RelPermalink }}{{ end }}"><source src="{{ . | relURL }}" type="video/mp4"></video>
+    {{- end }}{{ end }}
+  </div>
+  <div class="hn-wrap hn-hero-in">
+    <p class="hn-eyebrow hn-eyebrow-on-blue">{{ $h.eyebrow }}</p>
+    <h1 id="hn-h1">{{ $h.headline }}</h1>
+    <p class="hn-hero-sub">{{ $h.sub }}</p>
+    <div class="hn-hero-actions">
+      <a class="hn-btn hn-btn-gold hn-btn-lg" href="{{ .book }}">{{ $h.cta_label }}</a>
+      <form class="hn-zip" action="{{ "/locations/" | relURL }}" method="get" role="search">
+        <label for="hn-zip-hero" class="visually-hidden">Find a clinic by ZIP code</label>
+        <span class="hn-ico" aria-hidden="true">{{ partial "icon.html" "pin" }}</span>
+        <input id="hn-zip-hero" name="q" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code" required title="Five-digit ZIP code">
+        <button type="submit">{{ $h.zip_label }}</button>
+      </form>
+    </div>
+  </div>
+</section>

@@ -175,4 +175,89 @@ final_cta:
   cta_secondary_link: /locations/
   cta_tertiary: Explore Patient Resources
   cta_tertiary_link: /patient-resources/
+body_class: home-page
+# ---- Homepage (2026 redesign): all copy for the new design lives under "home". The older keys above are no longer rendered. ----
+home:
+  founded: 2007 # years of care are computed from this; states/clinics are counted from content/locations
+  hero:
+    eyebrow: Prosthetics & orthotics
+    headline: The right fit changes everything
+    sub: Free consultation, no prescription needed.
+    cta_label: Request a Consultation
+    zip_label: Find a clinic
+    # Looping muted background video: shown only when this file exists (static/videos/hero.mp4); the photo is the poster and fallback.
+    video: /videos/hero.mp4
+    image: images/home-hero/pink
+    image_alt: Smiling woman in a pink T-shirt leaning on a red car, wearing a prosthetic leg
+  care:
+    eyebrow: What we do
+    title: Care built around your life
+    items:
+      - {icon: prosthetic, title: Prosthetics, text: "Custom legs and arms, designed around how you move.", url: /prosthetics/}
+      - {icon: orthotic, title: Orthotics, text: "Braces that support, align and protect.", url: /orthotics/}
+      - {icon: pediatric, title: Pediatric, text: "Devices that keep up as your child grows.", url: /prosthetics/pediatric/}
+      - {icon: droplet, title: Diabetic Foot Care, text: "Off-loading and protection for at-risk feet.", url: /lower-extremity/}
+  stories:
+    eyebrow: Patient stories
+    title: Real people. Real progress.
+    cta_text: Read more success stories
+    cta_link: /success-stories/
+    items:
+      - quote: Today, I can do everything I did before the accident and then some.
+        name: Peter Morrison
+        device: Below-knee prosthesis
+        location: Merrillville, IN
+        url: /post/success-story-peter/
+        image: images/home-stories/peter
+        alt: Peter Morrison riding a horse over a jump in an outdoor arena
+      - quote: Bionic is by far the best experience I've had thus far.
+        name: Reynaldo “Rey” Morales
+        device: Above-knee prosthesis
+        location: Merrillville, IN
+        url: /post/success-story-rey/
+        image: images/home-stories/rey
+        alt: Reynaldo Morales seated in the clinic while a clinician adjusts his prosthetic leg
+      - quote: Sometimes progress doesn’t arrive loudly. It shows up quietly, in steadier steps.
+        name: Jada
+        device: Pediatric AFO (ankle-foot orthosis)
+        location: Joliet, IL
+        url: /post/jada-s-pediatric-afo-success-story/
+        image: images/home-stories/jada
+        alt: Jada, a smiling young girl in a light-blue dress, standing on a wooden deck outdoors
+  steps:
+    eyebrow: Simple from start to finish
+    title: How it works
+    cta_text: Book a Free Consultation
+    items:
+      - {title: Free consultation, text: "Meet a certified clinician who listens first. No prescription needed to book."}
+      - {title: Fitting, text: "We design your device, fit it, and adjust it until it feels right."}
+      - {title: Follow-up, text: "We stay with you as your life and goals shift."}
+  find:
+    eyebrow: Find a Clinic
+    title: Prosthetics and orthotics clinics in 12 states
+    text: Search by ZIP code or state to find your closest clinic.
+    cta_text: Request a Consultation
+  blog:
+    eyebrow: Latest from the blog
+    title: Learn, plan and feel prepared
+    cta_text: View all posts
+    cta_link: /blog/
+    count: 3
+  faq:
+    eyebrow: Good to know
+    title: Frequently asked questions
+    link_text: See all FAQs
+    items:
+      - q: What is the difference between a prosthetist and an orthotist?
+        a: A prosthetist designs and fits prostheses, which are artificial limbs that replace a missing arm, leg, hand, or foot. An orthotist designs and fits orthoses, which are braces that support, align, and protect the body.
+      - q: Do I need a prescription to see a prosthetist or orthotist?
+        a: Not to book a consultation. You will need a prescription from your doctor to receive a device, and we can help you get one.
+      - q: Are consultations free?
+        a: Yes. All consultations at Bionic are free.
+      - q: Can a prosthetist or orthotist visit me at home?
+        a: Yes. If you can't get to a clinic, a Bionic specialist can see you at home, in a nursing facility, or in an assisted living facility at no charge.
+  cta:
+    title: Ready to take the first step?
+    text: Talk with a certified clinician, see your options and find out what your insurance covers. The consultation is free.
+    button: Request a Consultation
 ---

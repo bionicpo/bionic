@@ -1,21 +1,25 @@
-{{- /*
-  Homepage — latest blog articles (3 newest posts), same card design as the /blog/ list (.blog-card).
-  Uses the shared post-card.html partial (the same one the /blog/ list uses, no date), so the card is identical in both places.
-*/ -}}
-{{- $posts := first 3 (where site.RegularPages "Section" "post").ByDate.Reverse -}}
-{{- with $posts }}
-<section class="section hm-blog" aria-labelledby="hm-blog-title">
-  <div class="container">
-    <div class="hm-blog-head">
-      <div>
-        <span class="hm-eyebrow">From the Bionic blog</span>
-        <h2 id="hm-blog-title" class="hm-h2">Latest Articles &amp; Patient Stories</h2>
-      </div>
-      <a class="btn btn-outline-dark" href="{{ "/blog/" | relURL }}">View All Articles</a>
+{{- $b := .page.Params.home.blog -}}
+{{- $posts := first ($b.count | default 3) (where site.RegularPages "Type" "blog-post").ByDate.Reverse -}}
+<section class="hn-sec hn-ice" aria-labelledby="hn-blog-title">
+  <div class="hn-wrap">
+    <div class="hn-blog-top hn-rv">
+      <header class="hn-head">
+        <p class="hn-eyebrow">{{ $b.eyebrow }}</p>
+        <h2 id="hn-blog-title">{{ $b.title }}</h2>
+      </header>
+      <a class="hn-link" href="{{ $b.cta_link | relURL }}">{{ $b.cta_text }} {{ partial "icon.html" "arrow-right" }}</a>
     </div>
-    <div class="card-grid resources-grid hm-blog-grid">
-      {{- range . }}{{ partial "post-card.html" . }}{{ end }}
-    </div>
+    <ul class="hn-posts">
+      {{- range $k, $p := $posts }}
+      <li class="hn-post hn-rv" style="--d:{{ mul $k 100 }}ms">
+        {{- with $p.Params.image }}<a class="hn-post-img" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "home/img.html" (dict "src" (printf "%s" (strings.TrimSuffix (path.Ext .) (strings.TrimPrefix "/" .))) "alt" "" "w" 700) }}</a>{{ end }}
+        <div class="hn-post-body">
+          {{- with index ($p.Params.categories | default slice) 0 }}<span class="hn-tag">{{ . }}</span>{{ end }}
+          <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+          <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2, 2006" }}</time>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
   </div>
 </section>
-{{- end }}

@@ -1,5 +1,9 @@
 {
   "framework": "hugo",
   "buildCommand": "hugo --gc --minify",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "redirects": [
+    { "source": "/home-new", "destination": "/", "permanent": true },
+    { "source": "/home-new/", "destination": "/", "permanent": true }
+  ]
 }

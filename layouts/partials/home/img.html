@@ -1,0 +1,15 @@
+{{- /* Responsive webp from assets/images. dict: src (e.g. "images/home/peter", no extension), alt, w (max width, default 900), eager (bool), class */ -}}
+{{- $img := "" -}}
+{{- range resources.Match (printf "%s.*" .src) }}{{ if and (not $img) (ne .MediaType.Type "image/svg+xml") }}{{ $img = . }}{{ end }}{{ end -}}
+{{- if $img -}}
+  {{- $w := .w | default 900 -}}
+  {{- $r := $img -}}
+  {{- if and (in (slice "image/jpeg" "image/png" "image/webp") $img.MediaType.Type) (gt $img.Width $w) -}}
+    {{- $r = $img.Resize (printf "%dx webp q80" $w) -}}
+  {{- else if in (slice "image/jpeg" "image/png") $img.MediaType.Type -}}
+    {{- $r = $img.Process "webp q80" -}}
+  {{- end -}}
+<img src="{{ $r.RelPermalink }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+{{- else -}}
+  {{- warnf "home/img.html: %q not found" .src -}}
+{{- end -}}

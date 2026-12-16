@@ -1,5 +1,5 @@
-{{- /* WHERE WE FOCUS: heading, one sentence, three short blocks (title + one line + up to 3 bullets + Learn more). Text trimmed from content/_index.md home.focus.blocks and services.items. */ -}}
-{{- $f := .page.Params.home.focus -}}{{- $sv := .page.Params.services -}}
+{{- /* WHERE WE FOCUS: heading, one sentence, three short blocks (title + one line + up to 3 bullets + Learn more). Text comes from content/_index.md home.focus (intro, blocks[].line, blocks[].bullets). */ -}}
+{{- $f := .page.Params.home.focus -}}
 <section class="hn-sec hn-line" aria-labelledby="hn-focus-title">
   <div class="hn-wrap">
     <header class="hn-head hn-head-c">
@@ -8,12 +8,13 @@
       <p class="hn-intro">{{ $f.intro }}</p>
     </header>
     <div class="hn-focus">
-      {{- range $i, $b := $f.blocks }}
-      {{- $it := index $sv.items $i }}
+      {{- range $b := $f.blocks }}
       <article class="hn-fblock">
         <h3>{{ $b.title }}</h3>
         <p class="hn-fline">{{ $b.line }}</p>
-        <ul class="hn-checks">{{ range first 3 $it.bullets }}<li><span class="hn-tick">{{ partial "home/lucide.html" "check" }}</span>{{ . }}</li>{{ end }}</ul>
+        {{- with $b.bullets }}
+        <ul class="hn-checks">{{ range first 3 . }}<li><span class="hn-tick">{{ partial "home/lucide.html" "check" }}</span>{{ . }}</li>{{ end }}</ul>
+        {{- end }}
         <a class="hn-btn hn-btn-secondary" href="{{ $b.link | relURL }}">{{ $f.learn_more }}<span class="visually-hidden"> about {{ $b.title }}</span></a>
       </article>
       {{- end }}

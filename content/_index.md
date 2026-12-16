@@ -189,8 +189,8 @@ home:
     zip_states_title: Find a clinic near you
     zip_all: View all locations
     zip_none: No clinic found, try another ZIP or state
-    # Hero background video: the ONE place to swap it (path under static/). If the file is missing or fails to load, the hero stays the solid #26323C with the text readable. No poster or photo.
-    video: /videos/hero.mp4
+    # Hero background video: YouTube video id (embedded via youtube-nocookie, muted loop). Poster image: static/images/hero-video-poster.webp. static/videos/hero.mp4 is no longer used.
+    youtube: KBpyAqJlyLw
   about:
     # All text is from the old homepage (about.body, credentials.points, the old "Why Bionic?" block); title, image and CTA link come from the legacy about: block.
     eyebrow: About Bionic
@@ -227,13 +227,22 @@ home:
   focus:
     eyebrow: What we support
     title: Where we focus
-    intro: At Bionic Prosthetics & Orthotics, we begin with a detailed clinical evaluation to recommend solutions focused on function, comfort, and long-term use.
+    intro: Every solution starts with a detailed clinical evaluation, focused on function and comfort.
     learn_more: Learn more
-    # three short blocks (title + one line + up to 3 bullets), wording trimmed from the services block below; the full text stays in services.items
+    # three short blocks (title + one line + 3 bullets + link)
     blocks:
-      - {title: Prosthetic Care, line: "Support for upper- and lower-limb loss or limb difference at every stage of life.", link: /prosthetics/}
-      - {title: Orthotic Care, line: "Support for the body’s structure, better alignment, and less strain on muscles and joints.", link: /orthotics/}
-      - {title: Pediatric Prosthetics & Orthotics, line: "Children’s needs change as they grow, develop, and become more active.", link: /prosthetics/pediatric/}
+      - title: Prosthetic Care
+        line: "Support for upper- and lower-limb loss or difference."
+        bullets: ["Balance and natural movement", "Less fatigue while walking", "Work, recreation and independence"]
+        link: /prosthetics/
+      - title: Orthotic Care
+        line: "Better alignment and less strain on muscles and joints."
+        bullets: ["Foot and ankle instability", "Knee, hip and spinal conditions", "Injury and surgery recovery"]
+        link: /orthotics/
+      - title: Pediatric Prosthetics & Orthotics
+        line: "Care that keeps up as children grow."
+        bullets: ["Comfortable fit during growth", "Healthy movement and development", "Confidence at home, school and play"]
+        link: /prosthetics/pediatric/
     # one entry per tab, same order as services.items (text comes from the legacy services block)
     tabs:
       - {image: images/home-card-prosthetic-men, pos: "50% 40%", alt: "Four men standing together outdoors, three wearing prosthetic legs and one a prosthetic hand", link: /prosthetics/}
@@ -247,9 +256,9 @@ home:
     title: Care built around your life
     intro: Every person’s movement is unique, and prosthetic or orthotic solutions should reflect your body, condition, and daily life.
     items:
-      - {icon: footprints, title: Prosthetics, url: /prosthetics/}
-      - {icon: activity, title: Orthotics, url: /orthotics/}
-      - {icon: baby, title: Pediatrics, url: /prosthetics/pediatric/}
+      - {icon: prosthetics, title: Prosthetics, url: /prosthetics/}
+      - {icon: orthotics, title: Orthotics, url: /orthotics/}
+      - {icon: pediatrics, title: Pediatrics, url: /prosthetics/pediatric/}
   stories:
     eyebrow: Patient stories
     title: Real people. Real progress.

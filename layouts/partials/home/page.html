@@ -4,11 +4,9 @@
 {{- $tel := partial "tel.html" $phone -}}
 {{- $loc := partialCached "locations-data.html" . -}}
 {{- $book := "/contact/" | relURL -}}
-{{- $founded := 2007 -}}
-{{- $d := dict "page" . "phone" $phone "tel" $tel "loc" $loc "book" $book "founded" $founded "years" (sub now.Year $founded) -}}
+{{- $d := dict "page" . "phone" $phone "tel" $tel "loc" $loc "book" $book -}}
 
 {{ partial "home/hero.html" $d }}
-{{ partial "home/stats.html" $d }}
 {{ partial "home/about.html" $d }}
 {{ partial "home/care.html" $d }}
 {{ partial "home/focus.html" $d }}
@@ -94,16 +92,19 @@
     c.querySelector("[data-dir='-1']").addEventListener("click",function(){go(i-1)});
     c.querySelector("[data-dir='1']").addEventListener("click",function(){go(i+1)});
   });
-  q(".hn-hero video").forEach(function(v){
-    var hero=v.closest(".hn-hero");
-    function ready(){hero.classList.add("is-ready")}
-    if(rm){v.remove();return}
-    v.addEventListener("playing",ready);
-    v.addEventListener("loadeddata",function(){if(!v.paused)ready()});
-    v.addEventListener("error",function(){v.remove()});
-    var f=v.querySelector("source");if(f)f.addEventListener("error",function(){v.remove()});
-    var p=v.play&&v.play();if(p&&p.then)p.then(function(){ if(v.readyState>=2)ready() }).catch(function(){v.remove()});
-    if(!v.paused&&v.readyState>=3)ready();
+  /* Hero background: YouTube iframe is added only after window load (the poster image is already showing); skipped under reduced motion */
+  q("[data-yt]").forEach(function(box){
+    var id=box.getAttribute("data-yt"),hero=box.closest(".hn-hero");
+    if(rm||!/^[\w-]{11}$/.test(id))return;
+    function add(){
+      var f=d.createElement("iframe");
+      f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&disablekb=1&modestbranding=1";
+      f.title="";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.setAttribute("allow","autoplay; encrypted-media");f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+      f.addEventListener("load",function(){setTimeout(function(){hero.classList.add("is-ready")},1200)});
+      box.appendChild(f);
+    }
+    function go(){"requestIdleCallback" in window?requestIdleCallback(add,{timeout:2000}):setTimeout(add,300)}
+    d.readyState==="complete"?go():addEventListener("load",go);
   });
 })();
 </script>

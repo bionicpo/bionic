@@ -1,10 +1,12 @@
 {{- $h := .page.Params.home.hero -}}
 <section class="hn-hero" aria-labelledby="hn-h1">
   <div class="hn-hero-media">
-    {{- /* Looping background video, rendered only when the file exists. Source = home.hero.video in content/_index.md (path under static/, leading slash optional); change that one value to swap it. No poster and no photo behind it: the hero shows a plain solid colour first (CSS), the video fades in when it plays (class is-ready, set by the page script). Reduced motion / error: the video is removed and the solid colour stays. */ -}}
-    {{- with $h.video }}{{ $v := printf "/%s" (strings.TrimPrefix "/" .) }}{{ if os.FileExists (printf "static%s" $v) }}
-    <video autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="{{ $v | relURL }}" type="video/mp4"></video>
-    {{- end }}{{ end }}
+    {{- /* Background video = YouTube embed (youtube-nocookie). The poster image shows first (it is the LCP image); the page script adds the iframe after window load, and not at all under prefers-reduced-motion. Video id = home.hero.youtube in content/_index.md; poster = static/images/hero-video-poster.webp. */ -}}
+    {{- $poster := "/images/hero-video-poster.webp" | relURL }}
+    <img class="hn-hero-poster" src="{{ $poster }}" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+    {{- with $h.youtube }}
+    <div class="hn-hero-yt" data-yt="{{ . }}" aria-hidden="true"></div>
+    {{- end }}
   </div>
   <div class="hn-wrap hn-hero-in">
     <p class="hn-eyebrow hn-eyebrow-on-blue">{{ $h.eyebrow }}</p>

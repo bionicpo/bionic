@@ -22,7 +22,7 @@
   --hn-font:var(--font-body);
   --hn-fw-regular:400; --hn-fw-medium:500; --hn-fw-semibold:600; --hn-fw-bold:700;
   --hn-fs-h1:clamp(40px,6vw,68px); --hn-fs-h2:clamp(30px,3.6vw,42px); --hn-fs-h3:20px;
-  --hn-fs-stat:clamp(44px,6vw,68px); --hn-fs-lead:clamp(17px,1.6vw,20px);
+  --hn-fs-lead:clamp(17px,1.6vw,20px);
   --hn-fs-body:16px; --hn-fs-small:14px; --hn-fs-label:13px; --hn-fs-btn:15px;
   --hn-lh-tight:1.15; --hn-lh-body:1.65;
   --hn-s1:8px; --hn-s2:16px; --hn-s3:24px; --hn-s4:32px; --hn-s5:40px; --hn-s6:48px; --hn-s8:64px; --hn-s10:80px; --hn-s12:96px; --hn-s15:120px;
@@ -111,11 +111,16 @@
 /* ---------- hero ---------- */
 .hn-hero{position:relative;display:flex;align-items:flex-end;min-height:max(760px,80vh);color:#fff;background:#26323C}
 .hn-hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hn-hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.hn-hero-media video{opacity:0;transition:opacity .6s ease}
-.hn-hero.is-ready .hn-hero-media video{opacity:1}
-.hn-hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,16,24,.35) 0%,rgba(10,16,24,0) 45%);pointer-events:none}
-.hn-hero-in{width:100%;padding-top:var(--hn-s10);padding-bottom:calc(var(--hn-s12) + var(--hn-s4))}
+.hn-hero-media{container-type:size;background:#26323C}
+.hn-hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hn-hero-yt{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.hn-hero.is-ready .hn-hero-yt{opacity:1}
+.hn-hero-yt iframe{position:absolute;top:0;left:50%;border:0;pointer-events:none;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translateX(-50%)}
+/* Hero narrower than 16:9 (phones, tablets): the video is cropped at the sides, so anchor it to the right to keep the top-right Bionic logo in view. Wider than 16:9 (desktop): only the bottom is cropped, so the logo stays whole. */
+@container (max-aspect-ratio:16/9){.hn-hero-poster{object-position:100% 0}.hn-hero-yt iframe{left:auto;right:0;transform:none}}
+.hn-hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,16,24,.65) 0%,rgba(10,16,24,.45) 50%,rgba(10,16,24,.15) 100%);pointer-events:none}
+@media (max-width:1024px){.hn-hero-media::after{background:linear-gradient(to top,rgba(10,16,24,.65) 0%,rgba(10,16,24,.5) 55%,rgba(10,16,24,.2) 100%)}}
+.hn-hero-in{width:100%;padding-top:var(--hn-s10);padding-bottom:var(--hn-s10)}
 .hn-hero h1{font-family:var(--font-head);font-weight:800;font-size:var(--hn-fs-h1);color:#fff;max-width:11em;text-shadow:0 2px 14px rgba(0,0,0,.45);letter-spacing:-.02em}
 .hn-hero-sub{margin-top:var(--hn-s3);font-size:var(--hn-fs-lead);font-weight:var(--hn-fw-regular);color:#fff;max-width:28em;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .hn-hero-actions{display:flex;flex-direction:column;gap:var(--hn-s2);margin-top:var(--hn-s4)}
@@ -130,13 +135,6 @@
 .hn-hero :focus-visible{outline-color:#fff}
 .hn-hero-in>*{max-width:600px;position:relative;z-index:1}
 .hn-hero-in>.hn-hero-actions{max-width:none;z-index:5}
-
-/* ---------- stats ---------- */
-.hn-stats{position:relative;z-index:2;margin-top:-60px}
-.hn-stats-in{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--hn-s1);background:#fff;border-radius:var(--hn-r-lg);box-shadow:var(--hn-shadow);padding:var(--hn-s4) var(--hn-s2);text-align:center;max-width:1040px}
-.hn-stats-in li+li{border-left:1px solid var(--hn-gray)}
-.hn-stats-in strong{display:block;font-size:var(--hn-fs-stat);font-weight:var(--hn-fw-bold);line-height:1;letter-spacing:-.03em;color:var(--hn-ink);font-variant-numeric:tabular-nums}
-.hn-stats-in span{display:block;margin-top:var(--hn-s1);font-size:var(--hn-fs-label);font-weight:var(--hn-fw-semibold);letter-spacing:.12em;text-transform:uppercase;color:var(--hn-graphite)}
 
 /* ---------- find a clinic (existing finder: search, state buttons, Leaflet map) ---------- */
 .hn-find{scroll-margin-top:var(--hn-s10)}
@@ -176,12 +174,10 @@
 .hn-tick svg{width:20px;height:20px;stroke-width:2.5}
 
 /* ---------- What we do (flat grey cards, ring icons) ---------- */
-.hn-cards{display:grid;gap:var(--hn-s2)}
-.hn-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--hn-s2);padding:var(--hn-s5) var(--hn-s3);background:var(--alt);border-radius:12px;text-align:center;transition:transform .3s var(--hn-ease)}
+.hn-cards{display:grid;gap:var(--hn-s3)}
+.hn-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--hn-s2);padding:var(--hn-s5) var(--hn-s3);background:#F4F4F4;border-radius:12px;text-align:center;transition:transform .3s var(--hn-ease)}
 .hn-card:hover,.hn-card:focus-within{transform:translateY(-4px)}
-.hn-ring{display:grid;place-items:center;flex:none;width:96px;height:96px;border:2px solid var(--brand-green);border-radius:50%;color:var(--head);background:#fff;transition:background .3s}
-.hn-ring svg{width:56px;height:56px;stroke-width:1.5}
-.hn-card:hover .hn-ring{background:color-mix(in srgb,var(--brand-green) 10%,transparent)}
+.hn-ring{display:block;flex:none;width:110px;height:110px;margin:0 auto}
 .hn-card h3{font-size:var(--hn-fs-h3)}
 .hn-card h3 a{text-decoration:none;color:inherit}
 .hn-card h3 a::before{content:"";position:absolute;inset:0;z-index:1}
@@ -199,7 +195,7 @@
 
 /* ---------- Innovation in motion ---------- */
 .hn-tech{display:grid;gap:var(--hn-s4);align-items:center}
-.hn-tech-img img{width:100%;height:280px;object-fit:cover;object-position:50% 25%;border-radius:var(--hn-r-md)}
+.hn-tech-img img{display:block;width:100%;height:auto;aspect-ratio:700/722;object-fit:contain;border-radius:var(--hn-r-md)}
 .hn-tech-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--hn-s2)}
 .hn-tech-copy h2{font-size:var(--hn-fs-h2)}
 .hn-tech-copy p:not(.hn-eyebrow){font-size:17px;max-width:34em}
@@ -320,17 +316,13 @@
 
 /* ---------- responsive for the new sections ---------- */
 @media (min-width:640px){
-  .hn-cards{grid-template-columns:repeat(3,1fr);gap:0}
-  .hn-card{border-radius:0}
-  .hn-card:first-child{border-radius:12px 0 0 12px}.hn-card:last-child{border-radius:0 12px 12px 0}
-  .hn-card+.hn-card::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:#D5DAE0}
+  .hn-cards{grid-template-columns:repeat(3,1fr);gap:var(--hn-s3)}
   .hn-checks{gap:10px}
 }
 @media (min-width:900px){
   .hn-about-grid{grid-template-columns:46fr 54fr;gap:var(--hn-s8);align-items:center}
   .hn-focus{grid-template-columns:repeat(3,1fr)}
-  .hn-tech{grid-template-columns:5fr 6fr;gap:var(--hn-s8)}
-  .hn-tech-img img{height:340px}
+  .hn-tech{grid-template-columns:1fr 1fr;gap:var(--hn-s8)}
 }
 @media (min-width:1025px){
 }
@@ -380,7 +372,7 @@
   @keyframes hn-up{from{opacity:0;transform:translateY(24px)}}
 }
 @media (prefers-reduced-motion:reduce){
-  .hn-hero-media video{display:none}
+  .hn-hero-yt{display:none}
   .home-page *,.home-page *::before,.home-page *::after{transition:none!important;animation:none!important}
 }
 /* ---------- breakpoints ---------- */

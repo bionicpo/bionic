@@ -6,11 +6,11 @@
       <h2 id="hn-care-title">{{ $c.title }}</h2>
       <p class="hn-intro">{{ $c.intro }}</p>
     </header>
-    {{- /* The site has no separate upper-limb / lower-limb pages, so: 3 cards. Icons: Lucide (generic, ISC licence) via partials/home/lucide.html */ -}}
+    {{- /* The site has no separate upper-limb / lower-limb pages, so: 3 cards. Icons: static/images/<icon>.svg (own artwork, gradient ring included in the SVG) */ -}}
     <ul class="hn-cards">
       {{- range $c.items }}
       <li class="hn-card">
-        <span class="hn-ring">{{ partial "home/lucide.html" .icon }}</span>
+        <img class="hn-ring" src="{{ printf "/images/%s.svg" .icon | relURL }}" width="110" height="110" alt="" loading="lazy" decoding="async">
         <h3><a href="{{ .url | relURL }}">{{ .title }}</a></h3>
         <span class="hn-explore" aria-hidden="true">Explore &raquo;</span>
       </li>

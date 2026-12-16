@@ -2,7 +2,7 @@
 {{- $t := .page.Params.technology -}}{{- $img := .page.Params.home.tech -}}
 <section class="hn-sec hn-tech-sec" aria-labelledby="hn-tech-title">
   <div class="hn-wrap hn-tech">
-    <div class="hn-tech-img">{{ partial "home/img.html" (dict "src" $img.image "alt" $img.image_alt "w" 700) }}</div>
+    <div class="hn-tech-img">{{ partial "home/img.html" (dict "src" $img.image "alt" $img.image_alt "w" 1200) }}</div>
     <div class="hn-tech-copy">
       <p class="hn-eyebrow">{{ $t.eyebrow | title }}</p>
       <h2 id="hn-tech-title">{{ $t.title }}</h2>

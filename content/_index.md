@@ -224,6 +224,13 @@ home:
       - Your doctor prescribes them, and a certified prosthetist or orthotist designs, fits, and adjusts them.
       - At Bionic, that work is done by certified, state-licensed clinicians who have cared for patients since 2007. Our team includes experienced practitioners and all Bionic facilities are ABC accredited.
       - We provide services to all age groups living with limb loss or limb difference, and anyone who needs a brace after injury, surgery, stroke, or a spinal condition.
+  quick:
+    # Quick links bar under the hero (4 items). url starting with tel: is used as written; other urls are site paths.
+    items:
+      - {icon: calendar-check, title: Request a Consultation, text: No prescription needed, url: /contact/}
+      - {icon: phone, title: Call Us, text: 1-855-524-6642, url: "tel:8555246642"}
+      - {icon: credit-card, title: Pay My Bill, text: Quick bill payment, url: /book-appointment-pay-bill/}
+      - {icon: book-open, title: Patient Resources, text: Helpful information for patients, url: /patient-resources/}
   focus:
     eyebrow: What we support
     title: Where we focus

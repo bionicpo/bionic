@@ -1,0 +1,14 @@
+{{- /* Quick links bar: white card overlapping the bottom of the hero (tablet/desktop). 4 items from content/_index.md home.quick.items; icons from partials/home/lucide.html. */ -}}
+{{- $q := .page.Params.home.quick -}}
+<section class="hn-quick" aria-label="Quick links">
+  <div class="hn-wrap">
+    <ul class="hn-quick-list">
+      {{- range $q.items }}
+      <li><a class="hn-quick-item" href="{{ if hasPrefix .url "tel:" }}{{ .url | safeURL }}{{ else }}{{ .url | relURL }}{{ end }}">
+        <span class="hn-quick-ico" aria-hidden="true">{{ partial "home/lucide.html" .icon }}</span>
+        <span class="hn-quick-txt"><strong>{{ .title }}</strong><span>{{ .text }}</span></span>
+      </a></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

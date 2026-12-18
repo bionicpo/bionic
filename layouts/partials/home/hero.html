@@ -8,16 +8,6 @@
     <div class="hn-hero-yt" data-yt="{{ . }}" aria-hidden="true"></div>
     {{- end }}
   </div>
-  {{- /* Decorative rings and dots above the video, below the text (aria-hidden, no pointer events). Pure SVG/CSS, motion only through transform. */}}
-  <div class="hn-hero-deco" aria-hidden="true">
-    <svg class="hn-rings" viewBox="0 0 600 600" focusable="false">
-      <g class="hn-ring-g hn-ring-1"><circle cx="300" cy="300" r="290" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="1500 322"/></g>
-      <g class="hn-ring-g hn-ring-2"><circle cx="300" cy="300" r="228" fill="none" stroke="#9BD66B" stroke-opacity=".2" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 13"/></g>
-      <g class="hn-ring-g hn-ring-3"><circle cx="300" cy="300" r="165" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="640 397"/></g>
-      <g class="hn-ring-g hn-ring-4"><circle cx="300" cy="300" r="102" fill="none" stroke="#9BD66B" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="330 311"/></g>
-    </svg>
-    <span class="hn-dot hn-dot-1"></span><span class="hn-dot hn-dot-2"></span><span class="hn-dot hn-dot-3"></span>
-  </div>
   <div class="hn-wrap hn-hero-in">
     <p class="hn-eyebrow hn-eyebrow-on-blue">{{ $h.eyebrow }}</p>
     <h1 id="hn-h1">{{ $h.headline }}</h1>

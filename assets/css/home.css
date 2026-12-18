@@ -120,18 +120,6 @@
 @container (max-aspect-ratio:16/9){.hn-hero-poster{object-position:100% 0}.hn-hero-yt iframe{left:auto;right:0;transform:none}}
 .hn-hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,16,24,.65) 0%,rgba(10,16,24,.45) 50%,rgba(10,16,24,.15) 100%);pointer-events:none}
 @media (max-width:1024px){.hn-hero-media::after{background:linear-gradient(to top,rgba(10,16,24,.65) 0%,rgba(10,16,24,.5) 55%,rgba(10,16,24,.2) 100%)}}
-.hn-hero-deco{position:absolute;inset:0;z-index:0;overflow:clip;pointer-events:none}
-.hn-rings{position:absolute;right:-9%;top:50%;width:clamp(360px,44vw,720px);height:auto;aspect-ratio:1;transform:translateY(-50%)}
-.hn-ring-g{transform-box:fill-box;transform-origin:50% 50%}
-.hn-dot{position:absolute;border-radius:50%;background:#9BD66B;opacity:.28}
-.hn-dot-1{left:4%;bottom:12%;width:14px;height:14px}
-.hn-dot-2{left:11%;bottom:6%;width:22px;height:22px;opacity:.18}
-.hn-dot-3{left:7%;bottom:20%;width:9px;height:9px;opacity:.34}
-@media (max-width:767px){
-  .hn-rings{right:-26%;top:22%;width:300px;transform:none}
-  .hn-ring-3,.hn-ring-4{display:none}
-  .hn-dot{display:none}
-}
 .hn-hero-in{width:100%;padding-top:var(--hn-s10);padding-bottom:var(--hn-s10)}
 .hn-hero h1{font-family:var(--font-head);font-weight:800;font-size:var(--hn-fs-h1);color:#fff;max-width:11em;text-shadow:0 2px 14px rgba(0,0,0,.45);letter-spacing:-.02em}
 .hn-hero-sub{margin-top:var(--hn-s3);font-size:var(--hn-fs-lead);font-weight:var(--hn-fw-regular);color:#fff;max-width:28em;text-shadow:0 2px 14px rgba(0,0,0,.45)}
@@ -449,11 +437,6 @@
   @keyframes hn-up{from{opacity:0;transform:translateY(20px)}}
   .hn-quick-item{animation:hn-up .7s var(--hn-ease) both}
   .hn-quick-list li:nth-child(1) .hn-quick-item{animation-delay:.5s}.hn-quick-list li:nth-child(2) .hn-quick-item{animation-delay:.6s}.hn-quick-list li:nth-child(3) .hn-quick-item{animation-delay:.7s}.hn-quick-list li:nth-child(4) .hn-quick-item{animation-delay:.8s}
-  .hn-ring-1{animation:hn-spin 62s linear infinite}.hn-ring-2{animation:hn-spin 50s linear infinite reverse}.hn-ring-3{animation:hn-spin 70s linear infinite}.hn-ring-4{animation:hn-spin 56s linear infinite reverse}
-  @keyframes hn-spin{to{transform:rotate(360deg)}}
-  .hn-dot{animation:hn-bob 7s ease-in-out infinite alternate}
-  .hn-dot-2{animation-duration:8s;animation-delay:-2s}.hn-dot-3{animation-duration:6s;animation-delay:-4s}
-  @keyframes hn-bob{to{transform:translateY(-14px)}}
 }
 @media (prefers-reduced-motion:reduce){
   .hn-hero-yt{display:none}

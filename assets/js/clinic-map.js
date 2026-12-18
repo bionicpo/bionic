@@ -31,23 +31,39 @@
     return 2 * R * Math.asin(Math.sqrt(x));
   }
 
+  /* green site-coloured pin (replaces Leaflet's default blue one; same size/anchor so popups and clicks behave the same) */
+  var pinIcon;
+  function makePin() { pinIcon = L.divIcon({
+    className: "clinic-pin", iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34],
+    html: '<svg viewBox="0 0 25 41" width="25" height="41" aria-hidden="true" focusable="false"><path d="M12.5 0C5.6 0 0 5.5 0 12.3 0 21.7 12.5 41 12.5 41S25 21.7 25 12.3C25 5.5 19.4 0 12.5 0z" fill="#4CAF45" stroke="#2F7D2A" stroke-width="1.2"/><circle cx="12.5" cy="12.5" r="4.8" fill="#fff"/></svg>'
+  }); }
+
   /* ---------- map ---------- */
   function buildMap() {
+    makePin();
     map = L.map(el, { scrollWheelZoom: false });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     all = L.featureGroup().addTo(map);
+    var fxPing = !!(el.closest && el.closest(".hn-find-tool")), pings = [];
     clinics.forEach(function (c) {
       if (!hasCoords(c)) return;
-      var m = L.marker([c.lat, c.lng]).bindPopup(
+      var m = L.marker([c.lat, c.lng], { icon: pinIcon }).bindPopup(
         '<div class="clinic-popup"><strong><a href="' + esc(c.url) + '">' + esc(c.name) + '</a></strong>' +
         '<p>' + esc(c.address) + '</p>' +
         '<a class="clinic-popup-dir" href="' + dirUrl(c) + '" target="_blank" rel="noopener">Get Directions</a></div>'
       );
       c._marker = m;
       m.addTo(all);
+      if (fxPing) {
+        /* decorative ripple under the pin (home page only): separate, non-interactive marker, the pin itself is untouched */
+        var pg = L.marker([c.lat, c.lng], { interactive: false, keyboard: false, zIndexOffset: -1000,
+          icon: L.divIcon({ className: "fx-map-ping", html: '<i style="--fx-d:' + ((pings.length % 7) * 0.4).toFixed(1) + 's"></i>', iconSize: [0, 0] }) }).addTo(map);
+        pings.push(pg);
+        m._ping = pg;
+      }
       markers.push(m);
     });
     if (all.getLayers().length) map.fitBounds(all.getBounds(), { padding: [30, 30] });
@@ -59,6 +75,7 @@
     markers.forEach(function (m) {
       var on = !set || set.indexOf(m) !== -1;
       m.setOpacity(on ? 1 : 0.35);
+      if (m._ping) m._ping.setOpacity(on ? 1 : 0);
       m.setZIndexOffset(set && on ? 1000 : 0);
     });
   }
@@ -143,7 +160,7 @@
     selectState(null);
     clearUser();
     userMarker = L.circleMarker([origin.lat, origin.lng], {
-      radius: 8, color: "#25318D", fillColor: "#93C251", fillOpacity: 1, weight: 3
+      radius: 8, color: "#2F7D2A", fillColor: "#93C251", fillOpacity: 1, weight: 3
     }).addTo(map).bindTooltip(label);
     showResults("Nearest clinics to " + label, list, { empty: "No clinics found within " + MAX_MILES + " miles of " + label + "." });
     fit(list, origin);

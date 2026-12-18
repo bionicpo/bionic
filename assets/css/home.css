@@ -4,6 +4,7 @@
    One accent: Bionic Green #4DAC43, used the way Hanger uses orange. Blue only in the logo. Gold only for thin nav hover lines.
    ===================================================================== */
 .home-page{
+  --fx-gold:#C9A227; --fx-gold-soft:#E2C766; /* decoration colour: change these two lines to recolour every .fx-* effect */
   --brand-green:#4DAC43; /* the only green on the homepage (Brand Kit: Bionic Green) */
   /* shared style.css components (map, state cards, clinic search, header dropdown) read these site-wide names: point them all at the one green */
   --accent:var(--brand-green); --accent-strong:var(--brand-green); --accent-hover:var(--brand-green); --accent-light:color-mix(in srgb,var(--brand-green) 14%,transparent);
@@ -450,14 +451,14 @@
 .hn-tech-copy{position:relative}
 .hn-tech-img{position:relative}
 .fx-tech-ping{position:absolute;top:5%;left:7%;width:12px;height:12px;z-index:2;pointer-events:none}
-.fx-tech-ping::before{content:"";position:absolute;inset:0;border-radius:50%;background:#4CAF45;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
-.fx-tech-ping i{position:absolute;inset:0;border-radius:50%;border:2px solid #4CAF45;opacity:.4}
+.fx-tech-ping::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--fx-gold);box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.fx-tech-ping i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--fx-gold);opacity:.4}
 /* fx-steps: dotted line above the cards, a dot travelling along it, cards fade up once */
 .fx-steps-line{display:none}
 @media (min-width:768px){
   .fx-steps-line{display:block;position:relative;height:28px;margin:-28px 24px 0;container-type:inline-size;pointer-events:none}
-  .fx-steps-line::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px dotted rgba(76,175,69,.55);transform-origin:left center}
-  .fx-steps-line i{position:absolute;left:0;top:4px;width:8px;height:8px;border-radius:50%;background:#4CAF45}
+  .fx-steps-line::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px dotted color-mix(in srgb,var(--fx-gold) 55%,transparent);transform-origin:left center}
+  .fx-steps-line i{position:absolute;left:0;top:4px;width:8px;height:8px;border-radius:50%;background:var(--fx-gold)}
   html.fx-on .fx-steps-line::before{transform:scaleX(0)}
   html.fx-on .fx-steps-line.is-in::before{transform:none;transition:transform 1.4s var(--hn-ease)}
   html.fx-on .fx-steps-line i{opacity:0}
@@ -470,7 +471,7 @@ html.fx-on .fx-steps-reveal.is-in .hn-step:nth-child(3){transition-delay:.2s}
 html.fx-on .fx-steps-reveal.is-in .hn-step:nth-child(4){transition-delay:.3s}
 /* fx-map: ripple under each clinic pin (Leaflet divIcon layer, pins untouched) */
 .fx-map-ping{pointer-events:none}
-.fx-map-ping i{position:absolute;left:-9px;top:-5px;width:18px;height:10px;border-radius:50%;border:2px solid #4CAF45;opacity:.4;pointer-events:none}
+.fx-map-ping i{position:absolute;left:-9px;top:-5px;width:18px;height:10px;border-radius:50%;border:2px solid var(--fx-gold);opacity:.4;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
   .fx-tech-ping i{animation:fx-ping 2.5s ease-out infinite}
   @keyframes fx-ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
@@ -483,15 +484,15 @@ html.fx-on .fx-steps-reveal.is-in .hn-step:nth-child(4){transition-delay:.3s}
 /* ---------- section background decoration: one layer per section (.fx-about/.fx-care/.fx-tech/.fx-stories/.fx-find/.fx-blog). Remove a class + its .fx-layer markup to remove an effect. ---------- */
 .fx{position:relative;overflow:hidden}
 .fx>*:not(.fx-layer){position:relative;z-index:1}
-.fx-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fx-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:var(--fx-gold)}
 .fx-layer *{pointer-events:none}
-.fx-glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(76,175,69,.1),transparent)}
+.fx-glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--fx-gold-soft) 10%,transparent),transparent)}
 /* about: soft glow + floating plus/dots */
 .fx-about .fx-glow{left:-360px;top:-300px;width:900px;height:900px}
 .fx-i{position:absolute;width:calc(var(--s)*1px);height:calc(var(--s)*1px)}
 .fx-d{border-radius:50%;opacity:.16}
 .fx-p{opacity:.18;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
-.fx-g{background-color:#4CAF45;color:#4CAF45}.fx-p.fx-g{background-color:transparent}
+.fx-g{background-color:var(--fx-gold);color:var(--fx-gold)}.fx-p.fx-g{background-color:transparent}
 .fx-k{background-color:#8A949E;color:#8A949E}.fx-p.fx-k{background-color:transparent}
 /* care: flowing wave lines + bottom glow */
 .fx-waves{position:absolute;left:0;top:0;width:200%;height:100%}
@@ -500,12 +501,12 @@ html.fx-on .fx-steps-reveal.is-in .hn-step:nth-child(4){transition-delay:.3s}
 .fx-tech{background:#F7FAF4}
 .fx-circuit{position:absolute;inset:0;width:100%;height:100%}
 .fx-cl{stroke:#8A949E;stroke-opacity:.12;stroke-width:1.4;vector-effect:non-scaling-stroke}
-.fx-run{stroke:#4CAF45;stroke-opacity:.9;stroke-width:5;stroke-dasharray:.2 99.8;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #4CAF45)}
+.fx-run{stroke:var(--fx-gold);stroke-opacity:.9;stroke-width:5;stroke-dasharray:.2 99.8;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px var(--fx-gold))}
 .fx-nd{opacity:.25;transform-box:fill-box;transform-origin:center}
 /* stories: faint quote marks + gradient bokeh */
-.fx-q{position:absolute;font:700 420px/1 Georgia,"Times New Roman",serif;color:#4CAF45;opacity:.07}
+.fx-q{position:absolute;font:700 420px/1 Georgia,"Times New Roman",serif;color:var(--fx-gold);opacity:.12}
 .fx-q1{left:2%;top:-90px}.fx-q2{right:3%;bottom:-250px}
-.fx-bk{position:absolute;border-radius:50%;opacity:.45;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(76,175,69,.16) 62%,rgba(76,175,69,0) 72%)}
+.fx-bk{position:absolute;border-radius:50%;opacity:.45;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),color-mix(in srgb,var(--fx-gold-soft) 22%,transparent) 62%,transparent 72%)}
 /* find: dotted grid + connected locations network */
 .fx-grid{position:absolute;inset:0;opacity:.08;background:radial-gradient(#3B4650 1.2px,transparent 1.5px) 0 0/24px 24px}
 .fx-net{position:absolute;inset:0;width:100%;height:100%}
@@ -544,7 +545,7 @@ html.fx-on .fx-steps-reveal.is-in .hn-step:nth-child(4){transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){.fx-layer *{animation:none!important}}
 /* ---------- FAQ: .fx-faq-* ---------- */
 .fx-faq{overflow:clip}
-.fx-faq-q{position:absolute;font:800 120px/1 var(--font-head),Georgia,serif;color:#4CAF45;opacity:.08}
+.fx-faq-q{position:absolute;font:800 120px/1 var(--font-head),Georgia,serif;color:var(--fx-gold);opacity:.08}
 .hn-acc details{position:relative;margin:0 -12px;padding:0 12px;transition:background .35s}
 .hn-acc details::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#4CAF45;border-radius:0 2px 2px 0;transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--hn-ease)}
 .hn-acc details[open]{background:#F1F7EA}

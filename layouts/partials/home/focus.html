@@ -1,6 +1,7 @@
 {{- /* WHERE WE FOCUS: heading, one sentence, three short blocks (title + one line + up to 3 bullets + Learn more). Text comes from content/_index.md home.focus (intro, blocks[].line, blocks[].bullets). */ -}}
 {{- $f := .page.Params.home.focus -}}
-<section class="hn-sec hn-line" aria-labelledby="hn-focus-title">
+<section class="hn-sec hn-line fx fx-focus" aria-labelledby="hn-focus-title">
+  <div class="fx-layer" aria-hidden="true"><span class="fx-focus-dots"></span></div>
   <div class="hn-wrap">
     <header class="hn-head hn-head-c">
       <p class="hn-eyebrow">{{ $f.eyebrow }}</p>
@@ -8,14 +9,18 @@
       <p class="hn-intro">{{ $f.intro }}</p>
     </header>
     <div class="hn-focus">
-      {{- range $b := $f.blocks }}
-      <article class="hn-fblock">
+      {{- $icons := slice "footprints" "activity" "baby" }}
+      {{- range $i, $b := $f.blocks }}
+      {{- $ic := index $icons (mod $i 3) }}
+      <article class="hn-fblock fx-focus-card">
+        <span class="fx-focus-badge" aria-hidden="true">{{ partial "home/lucide.html" $ic }}</span>
+        <span class="fx-focus-mark" aria-hidden="true">{{ partial "home/lucide.html" $ic }}</span>
         <h3>{{ $b.title }}</h3>
         <p class="hn-fline">{{ $b.line }}</p>
         {{- with $b.bullets }}
         <ul class="hn-checks">{{ range first 3 . }}<li><span class="hn-tick">{{ partial "home/lucide.html" "check" }}</span>{{ . }}</li>{{ end }}</ul>
         {{- end }}
-        <a class="hn-btn hn-btn-secondary" href="{{ $b.link | relURL }}">{{ $f.learn_more }}<span class="visually-hidden"> about {{ $b.title }}</span></a>
+        <a class="hn-btn hn-btn-secondary" href="{{ $b.link | relURL }}">{{ $f.learn_more }}<span class="fx-focus-arrow" aria-hidden="true">{{ partial "home/lucide.html" "arrow-right" }}</span><span class="visually-hidden"> about {{ $b.title }}</span></a>
       </article>
       {{- end }}
     </div>

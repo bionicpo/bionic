@@ -238,11 +238,11 @@ home:
     learn_more: Learn more
     # three short blocks (title + one line + 3 bullets + link)
     blocks:
-      - title: Prosthetic Care
+      - title: Prosthetics
         line: "Support for upper- and lower-limb loss or difference."
         bullets: ["Balance and natural movement", "Less fatigue while walking", "Work, recreation and independence"]
         link: /prosthetics/
-      - title: Orthotic Care
+      - title: Orthotics
         line: "Better alignment and less strain on muscles and joints."
         bullets: ["Foot and ankle instability", "Knee, hip and spinal conditions", "Injury and surgery recovery"]
         link: /orthotics/
@@ -263,9 +263,9 @@ home:
     title: Care built around your life
     intro: Every person’s movement is unique, and prosthetic or orthotic solutions should reflect your body, condition, and daily life.
     items:
-      - {icon: prosthetics, title: Prosthetics, url: /prosthetics/}
-      - {icon: orthotics, title: Orthotics, url: /orthotics/}
-      - {icon: pediatrics, title: Pediatrics, url: /prosthetics/pediatric/}
+      - {title: Prosthetics, image: images/prosthetics-card-decorated-leg, pos: "50% 50%", alt: "A smiling man with a beard sitting on a sofa, wearing a decorated prosthetic leg", text: "Artificial limbs designed around your body, comfort and daily movement.", url: /prosthetics/}
+      - {title: Orthotics, image: images/orthotics-why-choose, pos: "40% 50%", alt: "A clinician in scrubs fitting a supportive arm brace on a seated patient", text: "Braces and supports that improve alignment and reduce strain.", url: /orthotics/}
+      - {title: Pediatrics, image: images/pediatric-hero-boy-orthosis, pos: "60% 50%", alt: "A laughing young boy standing at home wearing a colourful spinal brace", text: "Specialised care that keeps up as your child grows.", url: /prosthetics/pediatric/}
   stories:
     eyebrow: Patient stories
     title: Real people. Real progress.
@@ -320,6 +320,14 @@ home:
     eyebrow: Good to know
     title: Frequently asked questions
     link_text: See all FAQs
+    # "Still have questions?" card under the heading (phone/tel as written here)
+    help:
+      title: Still have questions?
+      text: Our team is happy to help.
+      button: Talk to us
+      link: /contact/
+      phone: 1-855-524-6642
+      tel: "tel:8555246642"
     items:
       - q: What is the difference between a prosthetist and an orthotist?
         a: A prosthetist designs and fits prostheses, which are artificial limbs that replace a missing arm, leg, hand, or foot. An orthotist designs and fits orthoses, which are braces that support, align, and protect the body.
@@ -330,7 +338,18 @@ home:
       - q: Can a prosthetist or orthotist visit me at home?
         a: Yes. If you can't get to a clinic, a Bionic specialist can see you at home, in a nursing facility, or in an assisted living facility at no charge.
   cta:
-    title: Ready to take the first step?
+    eyebrow: Take the next step
+    title_start: Ready to take the
+    title_accent: first step?
     text: Talk with a certified clinician, see your options and find out what your insurance covers. The consultation is free.
-    button: Request a Consultation
+    # Background photo (path under static/images, no extension). The group sits on the right half; the left half is covered by the overlay for the text.
+    image: images/about-team-group-photo
+    image_alt: "A large group of Bionic Prosthetics & Orthotics team members posing together at a company event"
+    cards:
+      - {title: Request a consultation, text: "Free, with no prescription needed.", url: /contact/}
+      - {title: Find a location near you, text: "Clinics across 12 states.", url: /locations/}
+      - {title: Explore patient resources, text: "Guides and support for patients.", url: /patient-resources/}
+    call_label: "New patients: call"
+    phone: 1-855-524-6642
+    tel: "tel:8555246642"
 ---

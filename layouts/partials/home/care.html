@@ -1,20 +1,25 @@
+{{- /* WHAT WE DO: same look as "How it works" (.hn-steps / .hn-step / .hn-step-card): three portrait photo cards, gradient overlay, white title + "Explore" line on the photo, whole card is one link. Photos, alt, links: content/_index.md home.care.items (image/pos/alt/title/url). */ -}}
 {{- $c := .page.Params.home.care -}}
-<section class="hn-sec" aria-labelledby="hn-care-title">
+<section class="hn-sec fx-care fx" aria-labelledby="hn-care-title">
+  <div class="fx-layer" aria-hidden="true"><svg class="fx-waves" viewBox="0 0 2880 600" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#4CAF45" stroke-width="1.6" vector-effect="non-scaling-stroke"><path style="stroke-opacity:0.16" vector-effect="non-scaling-stroke" d="M0 120 C360 50 1080 190 1440 120 C1800 50 2520 190 2880 120"/><path style="stroke-opacity:0.12" vector-effect="non-scaling-stroke" d="M0 230 C360 175 1080 285 1440 230 C1800 175 2520 285 2880 230"/><path style="stroke-opacity:0.14" vector-effect="non-scaling-stroke" d="M0 340 C360 260 1080 420 1440 340 C1800 260 2520 420 2880 340"/><path style="stroke-opacity:0.1" vector-effect="non-scaling-stroke" d="M0 450 C360 390 1080 510 1440 450 C1800 390 2520 510 2880 450"/></g></svg><span class="fx-glow"></span></div>
   <div class="hn-wrap">
     <header class="hn-head hn-head-c">
       <p class="hn-eyebrow">{{ $c.eyebrow }}</p>
       <h2 id="hn-care-title">{{ $c.title }}</h2>
       <p class="hn-intro">{{ $c.intro }}</p>
     </header>
-    {{- /* The site has no separate upper-limb / lower-limb pages, so: 3 cards. Icons: static/images/<icon>.svg (own artwork, gradient ring included in the SVG) */ -}}
-    <ul class="hn-cards">
-      {{- range $c.items }}
-      <li class="hn-card">
-        <img class="hn-ring" src="{{ printf "/images/%s.svg" .icon | relURL }}" width="110" height="110" alt="" loading="lazy" decoding="async">
-        <h3><a href="{{ .url | relURL }}">{{ .title }}</a></h3>
-        <span class="hn-explore" aria-hidden="true">Explore &raquo;</span>
-      </li>
-      {{- end }}
-    </ul>
   </div>
+  <ul class="hn-steps hn-care-steps">
+    {{- range $c.items }}
+    <li class="hn-step">
+      <a class="hn-step-card" href="{{ .url | relURL }}" style="--pos:{{ .pos }}">
+        {{ partial "home/img.html" (dict "src" .image "alt" .alt "w" 900) }}
+        <span class="hn-care-cap">
+          <h3 class="hn-step-title">{{ .title }}</h3>
+          <span class="hn-explore" aria-hidden="true">Explore &raquo;</span>
+        </span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
 </section>

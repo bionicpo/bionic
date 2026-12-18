@@ -1,26 +1,57 @@
 {{- /* FAQ (same four questions as before; the FAQPage JSON-LD for them is emitted by home/head.html) + closing CTA. Copy lives in content/_index.md under home.faq / home.cta. */ -}}
 {{- $f := .page.Params.home.faq -}}
 {{- $c := .page.Params.home.cta -}}
-<section class="hn-sec hn-alt" aria-labelledby="hn-faq-title">
+<section class="hn-sec hn-alt fx fx-faq" aria-labelledby="hn-faq-title">
+  <div class="fx-layer" aria-hidden="true"><span class="fx-faq-q" style="left:3%;top:6%;font-size:150px;--r:-14deg;--t:30s;--dl:-4s">?</span><span class="fx-faq-q" style="left:88%;top:10%;font-size:110px;--r:18deg;--t:27s;--dl:-9s">?</span><span class="fx-faq-q" style="left:70%;top:62%;font-size:190px;--r:-8deg;--t:33s;--dl:-15s">?</span><span class="fx-faq-q fx-faq-q-m" style="left:8%;top:70%;font-size:90px;--r:22deg;--t:26s;--dl:-2s">?</span><span class="fx-faq-q fx-faq-q-m" style="left:46%;top:84%;font-size:130px;--r:10deg;--t:29s;--dl:-20s">?</span><span class="fx-faq-q fx-faq-q-m" style="left:24%;top:30%;font-size:70px;--r:-20deg;--t:31s;--dl:-11s">?</span></div>
   <div class="hn-wrap hn-faq">
-    <header class="hn-head">
-      <p class="hn-eyebrow">{{ $f.eyebrow }}</p>
-      <h2 id="hn-faq-title">{{ $f.title }}</h2>
-      <a class="hn-link" href="{{ "/faqs/" | relURL }}">{{ $f.link_text }} {{ partial "icon.html" "arrow-right" }}</a>
-    </header>
+    <div class="hn-faq-side">
+      <header class="hn-head">
+        <p class="hn-eyebrow">{{ $f.eyebrow }}</p>
+        <h2 id="hn-faq-title">{{ $f.title }}</h2>
+        <a class="hn-link" href="{{ "/faqs/" | relURL }}">{{ $f.link_text }} {{ partial "icon.html" "arrow-right" }}</a>
+      </header>
+      {{- with $f.help }}
+      <aside class="hn-faq-help" aria-labelledby="hn-faq-help-title">
+        <span class="hn-faq-help-ico fx-faq-ico" aria-hidden="true">{{ partial "home/lucide.html" "message-circle" }}</span>
+        <div class="hn-faq-help-body">
+          <h3 id="hn-faq-help-title">{{ .title }}</h3>
+          <p>{{ .text }}</p>
+          <a class="hn-btn hn-btn-green fx-faq-shine" href="{{ .link | relURL }}">{{ .button }}</a>
+          <a class="hn-faq-help-phone" href="{{ .tel | safeURL }}">{{ partial "icon.html" "phone" }}<span>{{ .phone }}</span></a>
+        </div>
+      </aside>
+      {{- end }}
+    </div>
     <div class="hn-acc">
       {{- range $i, $q := $f.items }}
-      <details{{ if eq $i 0 }} open{{ end }}><summary>{{ .q }}</summary><p>{{ .a }}</p></details>
+      <details name="hn-faq"{{ if eq $i 0 }} open{{ end }}><summary><span class="hn-acc-q">{{ .q }}</span><span class="hn-acc-chev" aria-hidden="true">{{ partial "home/lucide.html" "chevron-down" }}</span></summary><p>{{ .a }}</p></details>
       {{- end }}
     </div>
   </div>
 </section>
 
+{{- /* Closing CTA: full-width photo section. The sharp photo sits in the right part (faces stay out of the text area); a blurred, faceless copy of it fills the rest; a soft slate-blue overlay runs left to right behind the text; on phones the photo is a strip above the text. All text and links: content/_index.md home.cta. */ -}}
 <section class="hn-cta" aria-labelledby="hn-cta-title">
-  <div class="hn-wrap hn-cta-in">
-    <h2 id="hn-cta-title">{{ $c.title }}</h2>
-    <p>{{ $c.text }}</p>
-    <a class="hn-cta-phone" href="tel:{{ .tel }}">{{ partial "icon.html" "phone" }}<span>{{ .phone }}</span></a>
-    <a class="hn-btn hn-btn-green" href="{{ .book }}">{{ $c.button }}</a>
+  {{- $img := "" -}}
+  {{- range resources.Match (printf "%s.*" $c.image) }}{{ if not $img }}{{ $img = . }}{{ end }}{{ end }}
+  {{- with $img }}
+  <img class="hn-cta-fill" src="{{ (.Resize "640x webp q60").RelPermalink }}" alt="" aria-hidden="true" width="640" height="428" loading="lazy" decoding="async">
+  <div class="hn-cta-photo">
+    {{- $s1 := .Resize "640x webp q78" }}{{ $s2 := .Resize "1024x webp q78" }}{{ $s3 := .Resize "1600x webp q78" }}
+    <img src="{{ $s2.RelPermalink }}" srcset="{{ $s1.RelPermalink }} 640w, {{ $s2.RelPermalink }} 1024w, {{ $s3.RelPermalink }} 1600w" sizes="(min-width:1025px) 55vw, 100vw" width="{{ $s2.Width }}" height="{{ $s2.Height }}" alt="{{ $c.image_alt }}" loading="lazy" decoding="async">
+  </div>
+  {{- end }}
+  <div class="hn-wrap">
+    <div class="hn-cta-in">
+      <p class="hn-cta-eyebrow"><span aria-hidden="true"></span>{{ $c.eyebrow }}</p>
+      <h2 id="hn-cta-title">{{ $c.title_start }} <span class="hn-cta-accent">{{ $c.title_accent }}</span></h2>
+      <p class="hn-cta-text">{{ $c.text }}</p>
+      <ul class="hn-cta-cards">
+        {{- range $c.cards }}
+        <li><a href="{{ .url | relURL }}"><span><strong>{{ .title }}</strong><span>{{ .text }}</span></span>{{ partial "home/lucide.html" "arrow-right" }}</a></li>
+        {{- end }}
+      </ul>
+      <p class="hn-cta-call">{{ $c.call_label }} <a href="{{ $c.tel | safeURL }}">{{ $c.phone }}</a></p>
+    </div>
   </div>
 </section>

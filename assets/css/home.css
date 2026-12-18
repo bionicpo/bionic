@@ -167,16 +167,18 @@
 .hn-care-steps .hn-explore{color:#fff;opacity:.92}
 .hn-care-steps a.hn-step-card:focus-visible{outline-offset:-3px}
 /* compact cards: only .hn-care-steps, How it works (.hn-steps) keeps its 3/4 cards */
-.fx-care.hn-sec{padding:56px 0}
+.fx-care.hn-sec{padding:60px 0}
 .fx-care .hn-head{margin-bottom:var(--hn-s3)}
-.hn-care-steps .hn-step-card{aspect-ratio:4/3}
+.hn-care-steps .hn-step-card{aspect-ratio:1/.98}
 .hn-care-steps .hn-step-card::after{height:55%}
 @media (min-width:768px) and (max-width:1023px){
-  .hn-care-steps .hn-step-card{aspect-ratio:auto;height:300px}
+  .hn-care-steps .hn-step-card{aspect-ratio:auto;height:380px}
 }
 @media (max-width:767px){
   .fx-care.hn-sec{padding:44px 0}
-  .hn-care-steps .hn-step-card{aspect-ratio:auto;height:240px}
+  .hn-care-steps .hn-step-card{aspect-ratio:auto;height:300px}
+  .hn-care-steps .hn-step:nth-child(1) .hn-step-card{--pos:50% 40%!important}
+  .hn-care-steps .hn-step:nth-child(3) .hn-step-card{--pos:60% 10%!important}
 }
 @media (max-width:767px){
   .hn-steps.hn-care-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;overflow:visible;scroll-snap-type:none}

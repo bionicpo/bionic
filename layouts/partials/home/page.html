@@ -93,6 +93,37 @@
     c.querySelector("[data-dir='-1']").addEventListener("click",function(){go(i-1)});
     c.querySelector("[data-dir='1']").addEventListener("click",function(){go(i+1)});
   });
+  /* Decoration only: draw the tech lines and reveal the "How it works" cards once on scroll. Never added under reduced motion; without JS everything is simply visible. */
+  if(!rm&&"IntersectionObserver" in window){
+    var fx=q(".fx-steps-reveal,.fx-steps-line");
+    if(fx.length){
+      var fio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("is-in");fio.unobserve(x.target)}})},{threshold:.2});
+      root.classList.add("fx-on");fx.forEach(function(e){fio.observe(e)});
+    }
+  }
+  /* Section decoration only animates while its section is on screen (paused otherwise). Not used under reduced motion (CSS turns the animation off). */
+  if(!rm&&"IntersectionObserver" in window){
+    var secs=q(".fx");
+    if(secs.length){
+      var lio=new IntersectionObserver(function(es){es.forEach(function(x){x.target.classList.toggle("fx-live",x.isIntersecting)})},{rootMargin:"80px 0px"});
+      root.classList.add("fx-js");secs.forEach(function(e){lio.observe(e)});
+    }
+  }
+  /* Where we focus / FAQ: cards and rows fade up once; focus cards get a soft cursor glow on mouse devices. Not run under reduced motion; no JS = all visible. */
+  if(!rm&&"IntersectionObserver" in window){
+    var rv=[];
+    q(".fx-focus-card").forEach(function(e,i){e.style.setProperty("--d",i*120+"ms");rv.push(e)});
+    q(".hn-acc details").forEach(function(e,i){e.style.setProperty("--d",i*80+"ms");rv.push(e)});
+    if(rv.length){
+      var rio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("fx-in");rio.unobserve(x.target)}})},{threshold:.15});
+      root.classList.add("fx-f");rv.forEach(function(e){rio.observe(e)});
+    }
+    if(matchMedia("(hover:hover) and (pointer:fine)").matches)q(".fx-focus-card").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})});
+  }
+  /* FAQ: one answer open at a time. Modern browsers do it natively through <details name="hn-faq">; this only covers browsers without that support. */
+  if(!("name" in d.createElement("details"))){
+    q("details[name='hn-faq']").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)q("details[name='hn-faq']").forEach(function(o){if(o!==x)o.open=false})})});
+  }
   /* Hero background: YouTube iframe is added only after window load (the poster image is already showing); skipped under reduced motion */
   q("[data-yt]").forEach(function(box){
     var id=box.getAttribute("data-yt"),hero=box.closest(".hn-hero");

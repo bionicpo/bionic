@@ -7,7 +7,8 @@
       <h2 id="hn-steps-title">{{ $st.title }}</h2>
     </header>
   </div>
-  <ol class="hn-steps">
+  <div class="fx-steps-line" aria-hidden="true"><i></i></div>
+  <ol class="hn-steps fx-steps-reveal">
     {{- range $i, $x := $st.items }}
     <li class="hn-step">
       <div class="hn-step-card" style="--pos:{{ .pos }}">

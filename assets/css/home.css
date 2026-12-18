@@ -160,12 +160,24 @@
 }
 
 /* What we do: the same photo cards as How it works, three in a row, stacked on phones */
-.hn-steps.hn-care-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:var(--hn-s5) 0 0}
+.hn-steps.hn-care-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:var(--hn-s3) 0 0}
 .hn-care-steps a.hn-step-card{display:block;color:#fff;text-decoration:none}
 .hn-care-cap{position:absolute;z-index:1;left:20px;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px}
 .home-page .hn-care-steps .hn-step-card .hn-step-title{position:static;font-size:clamp(20px,2vw,26px)}
 .hn-care-steps .hn-explore{color:#fff;opacity:.92}
 .hn-care-steps a.hn-step-card:focus-visible{outline-offset:-3px}
+/* compact cards: only .hn-care-steps, How it works (.hn-steps) keeps its 3/4 cards */
+.fx-care.hn-sec{padding:56px 0}
+.fx-care .hn-head{margin-bottom:var(--hn-s3)}
+.hn-care-steps .hn-step-card{aspect-ratio:4/3}
+.hn-care-steps .hn-step-card::after{height:55%}
+@media (min-width:768px) and (max-width:1023px){
+  .hn-care-steps .hn-step-card{aspect-ratio:auto;height:300px}
+}
+@media (max-width:767px){
+  .fx-care.hn-sec{padding:44px 0}
+  .hn-care-steps .hn-step-card{aspect-ratio:auto;height:240px}
+}
 @media (max-width:767px){
   .hn-steps.hn-care-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;overflow:visible;scroll-snap-type:none}
   .hn-care-steps .hn-step{flex:none}

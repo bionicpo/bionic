@@ -239,9 +239,9 @@ home:
     title: Care built around your life
     intro: Every person’s movement is unique, and prosthetic or orthotic solutions should reflect your body, condition, and daily life.
     items:
-      - {title: Prosthetics, image: images/prosthetics-card-decorated-leg, pos: "50% 50%", alt: "A smiling man with a beard sitting on a sofa, wearing a decorated prosthetic leg", text: "Artificial limbs designed around your body, comfort and daily movement.", url: /prosthetics/}
+      - {title: Prosthetics, image: images/prosthetics-card-decorated-leg, pos: "50% 78%", alt: "A smiling man with a beard sitting on a sofa, wearing a decorated prosthetic leg", text: "Artificial limbs designed around your body, comfort and daily movement.", url: /prosthetics/}
       - {title: Orthotics, image: images/orthotics-why-choose, pos: "40% 50%", alt: "A clinician in scrubs fitting a supportive arm brace on a seated patient", text: "Braces and supports that improve alignment and reduce strain.", url: /orthotics/}
-      - {title: Pediatrics, image: images/pediatric-hero-boy-orthosis, pos: "60% 50%", alt: "A laughing young boy standing at home wearing a colourful spinal brace", text: "Specialised care that keeps up as your child grows.", url: /prosthetics/pediatric/}
+      - {title: Pediatrics, image: images/pediatric-hero-boy-orthosis, pos: "60% 0%", alt: "A laughing young boy standing at home wearing a colourful spinal brace", text: "Specialised care that keeps up as your child grows.", url: /prosthetics/pediatric/}
   stories:
     eyebrow: Patient stories
     title: Real people. Real progress.

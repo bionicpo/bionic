@@ -231,30 +231,6 @@ home:
       - {icon: phone, title: Call Us, text: 1-855-524-6642, url: "tel:8555246642"}
       - {icon: credit-card, title: Pay My Bill, text: Quick bill payment, url: /book-appointment-pay-bill/}
       - {icon: book-open, title: Patient Resources, text: Helpful information for patients, url: /patient-resources/}
-  focus:
-    eyebrow: What we support
-    title: Where we focus
-    intro: Every solution starts with a detailed clinical evaluation, focused on function and comfort.
-    learn_more: Learn more
-    # three short blocks (title + one line + 3 bullets + link)
-    blocks:
-      - title: Prosthetics
-        line: "Support for upper- and lower-limb loss or difference."
-        bullets: ["Balance and natural movement", "Less fatigue while walking", "Work, recreation and independence"]
-        link: /prosthetics/
-      - title: Orthotics
-        line: "Better alignment and less strain on muscles and joints."
-        bullets: ["Foot and ankle instability", "Knee, hip and spinal conditions", "Injury and surgery recovery"]
-        link: /orthotics/
-      - title: Pediatric Prosthetics & Orthotics
-        line: "Care that keeps up as children grow."
-        bullets: ["Comfortable fit during growth", "Healthy movement and development", "Confidence at home, school and play"]
-        link: /prosthetics/pediatric/
-    # one entry per tab, same order as services.items (text comes from the legacy services block)
-    tabs:
-      - {image: images/home-card-prosthetic-men, pos: "50% 40%", alt: "Four men standing together outdoors, three wearing prosthetic legs and one a prosthetic hand", link: /prosthetics/}
-      - {image: images/home-card-orthotic-brace-walker, pos: "50% 88%", alt: "A man standing with a walker, wearing a colorful ankle-foot brace on his lower leg", link: /orthotics/}
-      - {image: images/home-card-pediatric-boy-bed, pos: "50% 40%", alt: "A smiling boy lying on a bed wearing a patterned spinal brace", link: /prosthetics/pediatric/}
   tech:
     image: images/prosthetics-card-arm-prosthesis
     image_alt: "Close-up of a carbon-fibre bionic arm prosthesis worn by a patient"

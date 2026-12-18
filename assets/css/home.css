@@ -204,21 +204,12 @@
 .hn-about-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--hn-s2)}
 .hn-lead-p{font-size:18px;line-height:1.6;color:var(--body)}
 .hn-points{display:grid;gap:10px;margin-bottom:var(--hn-s1)}
-.hn-points li,.hn-checks li{display:flex;align-items:flex-start;gap:10px;color:var(--body)}
+.hn-points li{display:flex;align-items:flex-start;gap:10px;color:var(--body)}
 .hn-tick{flex:none;display:grid;place-items:center;width:22px;height:22px;color:var(--brand-green)}
 .hn-tick svg{width:20px;height:20px;stroke-width:2.5}
 
 /* ---------- What we do (flat grey cards, ring icons) ---------- */
 .hn-explore{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-green)}
-
-/* ---------- Where we focus ---------- */
-.hn-focus{display:grid;gap:var(--hn-s3)}
-.hn-fblock{display:flex;flex-direction:column;align-items:flex-start;gap:var(--hn-s2);padding:var(--hn-s4);background:var(--alt);border-radius:var(--hn-r-md)}
-.hn-fblock h3{font-size:22px}
-.hn-fline{color:var(--body)}
-.hn-checks{display:grid;gap:10px;margin-bottom:var(--hn-s1)}
-.hn-checks li{font-size:15px}
-.hn-fblock .hn-btn{margin-top:auto;padding:11px 22px;font-size:14px}
 
 /* ---------- Innovation in motion ---------- */
 .hn-tech{display:grid;gap:var(--hn-s4);align-items:center}
@@ -361,11 +352,9 @@
 
 /* ---------- responsive for the new sections ---------- */
 @media (min-width:640px){
-  .hn-checks{gap:10px}
 }
 @media (min-width:900px){
   .hn-about-grid{grid-template-columns:46fr 54fr;gap:var(--hn-s8);align-items:center}
-  .hn-focus{grid-template-columns:repeat(3,1fr)}
   .hn-tech{grid-template-columns:1fr 1fr;gap:var(--hn-s8)}
 }
 /* ---------- closing CTA ---------- */
@@ -539,32 +528,6 @@ html.fx-on .fx-steps-reveal.is-in .hn-step:nth-child(4){transition-delay:.3s}
   html.fx-js .fx:not(.fx-live) .fx-layer *{animation-play-state:paused}
 }
 @media (prefers-reduced-motion:reduce){.fx-layer *{animation:none!important}}
-/* ---------- Where we focus: .fx-focus-* ---------- */
-.fx-focus .fx-layer{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.fx-focus-dots{position:absolute;left:-40px;right:-40px;top:-40px;bottom:-40px;opacity:.1;background:radial-gradient(#4CAF45 1.6px,transparent 2px) 0 0/28px 28px}
-.fx-focus-card{position:relative;overflow:hidden;transition:transform .35s var(--hn-ease),box-shadow .35s var(--hn-ease)}
-.fx-focus-card>*{position:relative;z-index:1}
-.fx-focus-card::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#4CAF45;transform:scaleX(0);transform-origin:left center;transition:transform .45s var(--hn-ease);z-index:2}
-.fx-focus-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(76,175,69,.75),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s;pointer-events:none;z-index:2}
-.fx-focus-badge{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(76,175,69,.14);color:#2F7D2A}
-.fx-focus-badge svg{width:22px;height:22px}
-.fx-focus-mark{position:absolute!important;right:-14px;bottom:-14px;width:150px;height:150px;opacity:.06;color:#4CAF45;z-index:0!important;pointer-events:none}
-.fx-focus-mark svg{width:100%;height:100%;stroke-width:1.2}
-.fx-focus-arrow{display:inline-grid;margin-left:8px;transition:transform .3s var(--hn-ease)}
-.fx-focus-arrow svg{width:16px;height:16px}
-@media (hover:hover){
-  .fx-focus-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(59,70,80,.16)}
-  .fx-focus-card:hover::after{transform:none}
-  .fx-focus-card:hover::before{opacity:1}
-  .fx-focus-card .hn-btn:hover .fx-focus-arrow{transform:translateX(5px)}
-}
-.fx-focus-card .hn-btn:focus-visible .fx-focus-arrow{transform:translateX(5px)}
-@media (max-width:767px){.fx-focus-mark{width:110px;height:110px}.fx-focus-dots{opacity:.07}}
-html.fx-f .fx-focus-card{opacity:0;transform:translateY(16px)}
-html.fx-f .fx-focus-card.fx-in{opacity:1;transform:none;transition:opacity .6s var(--hn-ease) var(--d,0ms),transform .6s var(--hn-ease) var(--d,0ms),box-shadow .35s var(--hn-ease)}
-html.fx-f .fx-focus-card .hn-tick{opacity:0;transform:scale(.6)}
-html.fx-f .fx-focus-card.fx-in .hn-tick{opacity:1;transform:none;transition:opacity .4s ease calc(var(--d,0ms) + 350ms + var(--k,0)*90ms),transform .45s cubic-bezier(.34,1.56,.64,1) calc(var(--d,0ms) + 350ms + var(--k,0)*90ms)}
-.fx-focus-card li:nth-child(2){--k:1}.fx-focus-card li:nth-child(3){--k:2}
 /* ---------- FAQ: .fx-faq-* ---------- */
 .fx-faq{overflow:clip}
 .fx-faq-q{position:absolute;font:800 120px/1 var(--font-head),Georgia,serif;color:#4CAF45;opacity:.08}
@@ -585,10 +548,6 @@ html.fx-f .fx-focus-card.fx-in .hn-tick{opacity:1;transform:none;transition:opac
 html.fx-f .hn-acc details{opacity:0;transform:translateY(14px)}
 html.fx-f .hn-acc details.fx-in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .5s var(--hn-ease) var(--d,0ms),background .35s}
 @media (prefers-reduced-motion:no-preference) and (min-width:768px){
-  .fx-focus-dots{animation:fx-dots 30s ease-in-out infinite alternate}
-  @keyframes fx-dots{from{transform:translate3d(0,0,0)}to{transform:translate3d(22px,16px,0)}}
-  .fx-focus-card:hover .hn-tick{animation:fx-tick .5s ease}
-  @keyframes fx-tick{40%{transform:scale(1.28)}100%{transform:scale(1)}}
   .fx-faq-q{animation:fx-qf var(--t,30s) ease-in-out var(--dl,0s) infinite alternate}
   @keyframes fx-qf{from{transform:translate3d(0,0,0) rotate(var(--r))}to{transform:translate3d(0,-26px,0) rotate(var(--r))}}
 }
@@ -600,7 +559,7 @@ html.fx-f .hn-acc details.fx-in{opacity:1;transform:none;transition:opacity .5s 
 @media (prefers-reduced-motion:reduce){
   .hn-acc details p{opacity:1;transform:none}
   .fx-faq-ico::after{display:none}
-  html.fx-f .fx-focus-card,html.fx-f .hn-acc details,html.fx-f .fx-focus-card .hn-tick{opacity:1;transform:none}
+  html.fx-f .hn-acc details{opacity:1;transform:none}
 }
 /* ---------- breakpoints ---------- */
 @media (min-width:640px){

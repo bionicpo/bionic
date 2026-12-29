@@ -35,7 +35,7 @@
   {{- range resources.Match (printf "%s.*" $c.image) }}{{ if not $img }}{{ $img = . }}{{ end }}{{ end }}
   {{- with $img }}
   <img class="hn-cta-fill" src="{{ (.Resize "640x webp q60").RelPermalink }}" alt="" aria-hidden="true" width="640" height="428" loading="lazy" decoding="async">
-  <div class="hn-cta-photo">
+  <div class="hn-cta-photo" style="--pos:{{ $c.image_pos }}">
     {{- $s1 := .Resize "640x webp q78" }}{{ $s2 := .Resize "1024x webp q78" }}{{ $s3 := .Resize "1600x webp q78" }}
     <img src="{{ $s2.RelPermalink }}" srcset="{{ $s1.RelPermalink }} 640w, {{ $s2.RelPermalink }} 1024w, {{ $s3.RelPermalink }} 1600w" sizes="(min-width:1025px) 55vw, 100vw" width="{{ $s2.Width }}" height="{{ $s2.Height }}" alt="{{ $c.image_alt }}" loading="lazy" decoding="async">
   </div>

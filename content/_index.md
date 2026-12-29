@@ -230,14 +230,15 @@ home:
       - {icon: credit-card, title: Pay My Bill, text: Quick bill payment, url: /book-appointment-pay-bill/}
       - {icon: book-open, title: Patient Resources, text: Helpful information for patients, url: /patient-resources/}
   tech:
-    image: images/prosthetics-card-arm-prosthesis
-    image_alt: "Close-up of a carbon-fibre bionic arm prosthesis worn by a patient"
+    image: images/home-advanced-solutions
+    image_alt: "A person standing in a clinic wearing two carbon-fibre below-elbow prosthetic arms with metal hooks"
+    image_pos: "52% 50%"
   care:
     title: What we do
     intro: Every person’s movement is unique, and prosthetic or orthotic solutions should reflect your body, condition, and daily life.
     items:
       - {title: Prosthetics, image: images/prosthetics-card-decorated-leg, pos: "50% 6%", alt: "A smiling man with a beard sitting on a sofa, wearing a decorated prosthetic leg", text: "Artificial limbs designed around your body, comfort and daily movement.", url: /prosthetics/}
-      - {title: Orthotics, image: images/orthotics-why-choose, pos: "40% 50%", alt: "A clinician in scrubs fitting a supportive arm brace on a seated patient", text: "Braces and supports that improve alignment and reduce strain.", url: /orthotics/}
+      - {title: Orthotics, image: images/home-card-orthotics, pos: "30% 50%", alt: "Blue ankle-foot orthosis fitted on a patient's leg", text: "Braces and supports that improve alignment and reduce strain.", url: /orthotics/}
       - {title: Pediatrics, image: images/pediatric-hero-boy-orthosis, pos: "60% 0%", alt: "A laughing young boy standing at home wearing a colourful spinal brace", text: "Specialised care that keeps up as your child grows.", url: /prosthetics/pediatric/}
   stories:
     title: Patient stories
@@ -309,9 +310,10 @@ home:
     title_start: Get started
     title_accent: today
     text: Talk with a certified clinician, see your options and find out what your insurance covers. The consultation is free.
-    # Background photo (path under static/images, no extension). The group sits on the right half; the left half is covered by the overlay for the text.
-    image: images/about-team-group-photo
-    image_alt: "A large group of Bionic Prosthetics & Orthotics team members posing together at a company event"
+    # Background photo (path under static/images, no extension). Keep the subject right of centre; the overlay covers the left side for the text.
+    image: images/home-get-started
+    image_alt: "A golfer with two prosthetic legs mid-swing on a sunny golf course"
+    image_pos: "50% 60%"
     cards:
       - {title: Request a consultation, text: "Free, with no prescription needed.", url: /contact/}
       - {title: Find a location near you, text: "Clinics across 12 states.", url: /locations/}

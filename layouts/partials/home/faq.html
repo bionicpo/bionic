@@ -6,7 +6,6 @@
   <div class="hn-wrap hn-faq">
     <div class="hn-faq-side">
       <header class="hn-head">
-        <p class="hn-eyebrow">{{ $f.eyebrow }}</p>
         <h2 id="hn-faq-title">{{ $f.title }}</h2>
         <a class="hn-link" href="{{ "/faqs/" | relURL }}">{{ $f.link_text }} {{ partial "icon.html" "arrow-right" }}</a>
       </header>
@@ -43,7 +42,6 @@
   {{- end }}
   <div class="hn-wrap">
     <div class="hn-cta-in">
-      <p class="hn-cta-eyebrow"><span aria-hidden="true"></span>{{ $c.eyebrow }}</p>
       <h2 id="hn-cta-title">{{ $c.title_start }} <span class="hn-cta-accent">{{ $c.title_accent }}</span></h2>
       <p class="hn-cta-text">{{ $c.text }}</p>
       <ul class="hn-cta-cards">

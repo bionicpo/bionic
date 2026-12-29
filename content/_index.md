@@ -43,7 +43,7 @@ stats:
     label: Advanced Device Options
 about:
   eyebrow: OUR APPROACH
-  title: Empowering Your Next Step
+  title: About Bionic
   body: At Bionic Prosthetics & Orthotics, we focus on care that fits your life,
     not just your device. Our team works closely with you to understand your
     needs, goals, and daily movement. Every solution is customized to support
@@ -124,8 +124,7 @@ services:
       description: Children’s prosthetic and orthotic needs change as they grow,
         develop, and become more active.
 technology:
-  eyebrow: INNOVATION IN MOTION
-  title: Advanced Bionic & Microprocessor Solutions
+  title: Advanced Solutions
   body: We evaluate and fit the latest microprocessor-controlled prosthetic and
     orthotic technology, matched carefully to what actually helps you move.
   cta_text: Explore Technology
@@ -193,7 +192,6 @@ home:
     youtube: KBpyAqJlyLw
   about:
     # All text is from the old homepage (about.body, credentials.points, the old "Why Bionic?" block); title, image and CTA link come from the legacy about: block.
-    eyebrow: About Bionic
     intro: At Bionic Prosthetics & Orthotics, we focus on care that fits your life, not just your device. Our team works closely with you to understand your needs, goals, and daily movement.
     points: # three one-line points (existing wording: certified clinicians tile, ABC accreditation, all age groups)
       - Certified, state-licensed prosthetists and orthotists
@@ -235,16 +233,14 @@ home:
     image: images/prosthetics-card-arm-prosthesis
     image_alt: "Close-up of a carbon-fibre bionic arm prosthesis worn by a patient"
   care:
-    eyebrow: What we do
-    title: Care built around your life
+    title: What we do
     intro: Every person’s movement is unique, and prosthetic or orthotic solutions should reflect your body, condition, and daily life.
     items:
       - {title: Prosthetics, image: images/prosthetics-card-decorated-leg, pos: "50% 6%", alt: "A smiling man with a beard sitting on a sofa, wearing a decorated prosthetic leg", text: "Artificial limbs designed around your body, comfort and daily movement.", url: /prosthetics/}
       - {title: Orthotics, image: images/orthotics-why-choose, pos: "40% 50%", alt: "A clinician in scrubs fitting a supportive arm brace on a seated patient", text: "Braces and supports that improve alignment and reduce strain.", url: /orthotics/}
       - {title: Pediatrics, image: images/pediatric-hero-boy-orthosis, pos: "60% 0%", alt: "A laughing young boy standing at home wearing a colourful spinal brace", text: "Specialised care that keeps up as your child grows.", url: /prosthetics/pediatric/}
   stories:
-    eyebrow: Patient stories
-    title: Real people. Real progress.
+    title: Patient stories
     cta_text: Read more success stories
     cta_link: /success-stories/
     items:
@@ -273,8 +269,7 @@ home:
         photo_position: "50% 50%" # object-position inside the portrait (4:5) photo panel
         alt: Jada, a smiling young girl in a light-blue dress, standing on a wooden deck outdoors
   steps:
-    eyebrow: Simple from start to finish
-    title: How it works
+    title: Our process
     cta_text: Request a Consultation
     items:
       - {icon: calendar-check, title: Free consultation, text: "Meet a certified clinician who listens first. No prescription needed to book.", image: images/blog-guidance-clinician-patient, pos: "50% 50%", alt: "A masked clinician seated beside a patient, talking while reviewing a device"}
@@ -282,18 +277,15 @@ home:
       - {icon: ruler, title: Fitting, text: "We design your device, fit it, and adjust it until it feels right.", image: images/blog/what-is-gait-training-and-how-can-it-help-after-amputation, pos: "42% 60%", alt: "A clinician kneeling to fit a prosthetic leg on a seated patient in a rehabilitation gym"}
       - {icon: heart-pulse, title: Follow-up, text: "We stay with you as your life and goals shift.", image: images/home-hero/stairs, pos: "50% 55%", alt: "A person with a prosthetic leg walking up outdoor stone steps"}
   find:
-    eyebrow: Find a Clinic
-    title: Prosthetics and orthotics clinics in 12 states
+    title: Find a Clinic
     text: Search by ZIP code or state to find your closest clinic.
     cta_text: Request a Consultation
   blog:
-    eyebrow: From the blog
-    title: Learn, plan and feel prepared
+    title: Blogs
     intro: Practical guidance on prosthetic and orthotic care, from our clinicians.
     cta_text: View all posts
     cta_link: /blog/
   faq:
-    eyebrow: Good to know
     title: Frequently asked questions
     link_text: See all FAQs
     # "Still have questions?" card under the heading (phone/tel as written here)
@@ -314,9 +306,8 @@ home:
       - q: Can a prosthetist or orthotist visit me at home?
         a: Yes. If you can't get to a clinic, a Bionic specialist can see you at home, in a nursing facility, or in an assisted living facility at no charge.
   cta:
-    eyebrow: Take the next step
-    title_start: Ready to take the
-    title_accent: first step?
+    title_start: Get started
+    title_accent: today
     text: Talk with a certified clinician, see your options and find out what your insurance covers. The consultation is free.
     # Background photo (path under static/images, no extension). The group sits on the right half; the left half is covered by the overlay for the text.
     image: images/about-team-group-photo

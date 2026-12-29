@@ -5,7 +5,6 @@
   <div class="hn-wrap hn-about-grid">
     <div class="hn-about-media" style="--pos:{{ $h.pos | default "50% 30%" }}">{{ partial "home/img.html" (dict "src" $h.image "alt" $h.image_alt "w" 900) }}</div>
     <div class="hn-about-copy">
-      <p class="hn-eyebrow">{{ $h.eyebrow }}</p>
       <h2 id="hn-about-title">{{ $a.title }}</h2>
       <p class="hn-lead-p">{{ $h.intro }}</p>
       <ul class="hn-points">
